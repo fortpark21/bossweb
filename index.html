@@ -94,10 +94,7 @@ const KEY='bossweb.v1', TYPES=['เว็บแอป','เกม','อื่น
 const ADMIN = location.hash==='#admin'; // ไม่มีรหัสผ่าน: แก้ได้เฉพาะในเบราว์เซอร์ของคนที่เปิด #admin ไม่กระทบคนอื่น
 const RO = !ADMIN && (DATA!==null || location.hash==='#view');
 const isNl=u=>/^https:\/\/[^\/]+\.netlify\.app\/?$/.test(u);
-const SEED=[
- ].map(([name,t,url,image=''],i)=>({id:'seed'+i,name,type:TYPES[t],status:STAT[0],...(isNl(url)?{url:'',live:url}:{url,live:''}),image}));
 
-const RENAME={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^(https?:\/\/|\.\/)/i.test(u)?u:'#'; // ./ = หน้าในเว็บเดียวกัน เช่น ./charroster/
@@ -111,11 +108,11 @@ let storageOk=true;
 function load(){
  if(DATA!==null&&!ADMIN) return DATA;
  try{const r=localStorage.getItem(KEY); localStorage.setItem('bossweb.probe','1'); if(r) return JSON.parse(r).filter(p=>p.id!=='seed7').map(p=>({...p,
-  name:RENAME[p.name]||p.name, image:p.image||(SEED.find(s=>s.id===p.id)||{}).image||'', // ข้อมูลที่เคยบันทึกไว้ด้วยชื่อเดิม -> ชื่อที่บอสตั้ง
+  image:p.image||'',
   // ซ่อมลิงก์ค้นหาชั่วคราวจากเวอร์ชันแรก
   live:p.live||(isNl(p.url)?p.url:''), // เว็บ Netlify เดิมคือหน้าผลงาน
   url:(isNl(p.url)&&!p.live?'':p.url).replace(/^https:\/\/github\.com\/search\?q=([\w.-]+)&type=repositories$/,'https://github.com/fortpark21/$1')}))}catch{storageOk=false}
- return DATA||SEED;
+ return DATA||[];
 }
 let items=load(), fq='', ft='', fs='';
 function save(){ if(RO) return; try{localStorage.setItem(KEY,JSON.stringify(items)); storageOk=true}catch{storageOk=false} }
