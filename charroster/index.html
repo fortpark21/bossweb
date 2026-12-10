@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แม่มดสุดแกร่งแห่งปฐพี ออกโรงแล้วค่ะ — Character Codex</title>
+  <style>
+    :root {
+      --bg-base: #0F1115;
+      --bg-surface: #16191F;
+      --bg-elevated: #1F2229;
+      --bg-hover: #2A2D35;
+      --border: #2A2D35;
+      --border-strong: #3A3F4B;
+      --text-main: #E0E0E0;
+      --text-muted: #9CA3AF;
+      --text-dim: #6B7280;
+      --blue: #2563EB;
+      --blue-light: #60A5FA;
+      --amber: #F59E0B;
+      --emerald: #10B981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", "Noto Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--blue-light);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4B5563; }
+
+    /* Header */
+    .header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .brand-badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      color: var(--blue-light);
+      border: 1px solid var(--border-strong);
+      font-weight: 600;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 3px;
+    }
+    .header-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+    }
+    .tab-btn.active {
+      background: var(--bg-base);
+      color: var(--blue-light);
+      border-color: var(--border);
+      font-weight: 700;
+    }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--bg-base);
+    }
+    .tab-count {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(37, 99, 235, 0.2);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: var(--blue-light);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .filter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 540px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 7px 54px 7px 34px;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--blue-light);
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg-hover);
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .search-clear:hover {
+      color: #fff;
+    }
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sort-select {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+    }
+    .view-switch {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .view-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .view-btn:hover {
+      color: var(--text-main);
+    }
+    .view-btn.active {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* Tag row */
+    .tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tag-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tag-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tag-btn:hover {
+      background: var(--bg-hover);
+      color: #fff;
+    }
+    .tag-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+      font-weight: 600;
+    }
+    .tag-btn.fav-pill {
+      color: #FCD34D;
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+    .tag-btn.fav-pill.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #000;
+      font-weight: 700;
+    }
+    .counter-text {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    /* Sources bar */
+    .sources-bar {
+      padding: 6px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-base);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* Main Content Grids */
+    .content-wrap {
+      padding: 20px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    .char-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .char-grid.grid4 {
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+    .char-grid.grid5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .char-grid.grid8 {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 1360px) {
+      .char-grid.grid8 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .char-grid.grid5 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1024px) {
+      .char-grid.grid8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .char-grid.grid5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .char-grid.grid8 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .char-grid.grid5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .char-grid.grid4 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    }
+
+    /* Card */
+    .char-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+    }
+    .char-grid.grid8 .char-card {
+      padding: 8px;
+      border-radius: 8px;
+    }
+    .char-card:hover {
+      border-color: rgba(96, 165, 250, 0.7);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .char-card.is-fav {
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+    }
+
+    .portrait-box {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .char-grid.grid8 .portrait-box {
+      border-radius: 5px;
+      margin-bottom: 7px;
+    }
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .char-card:hover .portrait-img {
+      transform: scale(1.04);
+    }
+    .portrait-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.2) 45%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Typography Fallback Card */
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      text-align: center;
+      user-select: none;
+    }
+    .avatar-fallback-top {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .avatar-initials-pill {
+      font-size: 9px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .avatar-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      margin: 0 auto 8px;
+      color: #fff;
+    }
+    .avatar-name {
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .avatar-native {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .avatar-footer {
+      width: 100%;
+      padding-top: 5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Badges on Portrait */
+    .rank-badge-wrap {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 2;
+    }
+    .rank-badge {
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(15, 17, 21, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .rank-badge.fav {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #000;
+    }
+    .note-dot {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--amber);
+      color: #000;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .fav-toggle-btn {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 2;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: none;
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .fav-toggle-btn:hover {
+      background: rgba(0, 0, 0, 0.9);
+      transform: scale(1.06);
+    }
+    .fav-toggle-btn.active {
+      background: var(--amber);
+      color: #000;
+    }
+    .role-pill-wrap {
+      position: absolute;
+      bottom: 7px;
+      left: 7px;
+      right: 7px;
+      z-index: 2;
+    }
+    .role-pill {
+      display: inline-block;
+      max-width: 95%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: rgba(37, 99, 235, 0.9);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* Card Text - Enlarged Character Names */
+    .char-name-en {
+      font-weight: 700;
+      color: #fff;
+      font-size: 17px;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .char-grid.grid8 .char-name-en {
+      font-size: 14px;
+    }
+    .char-card:hover .char-name-en {
+      color: #93C5FD;
+    }
+    .char-name-native {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue-light);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .char-grid.grid8 .char-name-native {
+      font-size: 11px;
+    }
+    .char-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-top: 7px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .char-grid.grid8 .char-desc {
+      display: none;
+    }
+    .card-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .char-grid.grid8 .card-footer {
+      margin-top: 6px;
+      padding-top: 5px;
+    }
+    .va-label {
+      font-size: 9px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .va-value {
+      font-size: 12px;
+      color: var(--text-main);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .char-grid.grid8 .va-label {
+      display: none;
+    }
+    .char-grid.grid8 .va-value {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Table View */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      background: var(--bg-surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    th {
+      background: var(--bg-elevated);
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 12px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr.char-row {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    tr.char-row:hover {
+      background: var(--bg-elevated);
+    }
+    tr.char-row.is-fav {
+      background: rgba(245, 158, 11, 0.06);
+    }
+    .table-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      flex-shrink: 0;
+    }
+    .table-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .table-role {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--blue-light);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .table-note {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #FCD34D;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .modal-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .modal-hero {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .modal-portrait {
+      width: 150px;
+      height: 200px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      flex-shrink: 0;
+    }
+    .modal-info {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+    .modal-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .modal-native {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--blue-light);
+      margin-top: 4px;
+    }
+    .modal-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .modal-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+    .modal-footer {
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-hover);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover {
+      background: #353A45;
+    }
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #3B82F6;
+    }
+    .btn-close {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 20px;
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-close:hover {
+      color: #fff;
+      background: var(--bg-elevated);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 10px 20px;
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    /* ===== User data / external search additions ===== */
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .header-actions .btn { padding: 5px 10px; font-size: 11px; }
+    .btn-danger { color: #FCA5A5; border-color: rgba(239, 68, 68, 0.4); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .img-src {
+      font-size: 10px;
+      color: var(--text-dim);
+      margin: 0 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .img-src a { color: var(--text-muted); }
+    .img-src.img-src-full { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; word-break: break-word; }
+    .result-lic { font-size: 11px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; word-break: break-word; }
+    .result-guess { font-size: 11px; color: #FCD34D; margin-top: 3px; }
+    .portrait-box.has-src { margin-bottom: 3px; }
+    .char-grid.grid8 .img-src { display: none; }
+    .ext-warn {
+      font-size: 10px;
+      color: #FCD34D;
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+    .char-grid.grid8 .ext-warn { display: none; }
+    .warn-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FCD34D;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .badge-user {
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6EE7B7;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    #panel-backdrop { z-index: 110; }
+    .field-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .text-input {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+      min-width: 0;
+    }
+    .text-input:focus { border-color: var(--blue-light); }
+    .text-input.grow { flex: 1 1 200px; }
+    .result-list { display: flex; flex-direction: column; gap: 10px; }
+    .result-item {
+      display: flex;
+      gap: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .result-thumb {
+      width: 60px;
+      height: 80px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 10px;
+      text-align: center;
+    }
+    .result-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .result-main { flex: 1; min-width: 0; }
+    .result-title { font-weight: 700; color: #fff; font-size: 14px; }
+    .result-extract { font-size: 12px; color: var(--text-muted); line-height: 1.45; margin-top: 3px; }
+    .result-actions { margin-top: 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 11px; }
+    .status-line { font-size: 12px; color: var(--text-muted); min-height: 18px; }
+    .status-line.err { color: #FCA5A5; }
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: var(--bg-hover);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      z-index: 200;
+      display: none;
+      max-width: 90vw;
+    }
+    #store-warn {
+      display: none;
+      background: rgba(239, 68, 68, 0.12);
+      border-bottom: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FCA5A5;
+      font-size: 12px;
+      padding: 6px 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">C</div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-title">Character Codex</span>
+            <span class="brand-badge">Standalone Offline HTML</span>
+          </div>
+          <p class="brand-sub">ตารางข้อมูลตัวละครแบบไฟล์ HTML ออฟไลน์ (สามารถนำไฟล์นี้กลับเข้าแอปได้)</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        ส่งออกเมื่อ: 10 ธ.ค. 2569 06:36
+      </div>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn" data-act="add-tab">＋ เพิ่มเรื่อง</button>
+        <button type="button" class="btn" data-act="search-add">🔍 ค้นหา/เพิ่มตัวละคร</button>
+        <button type="button" class="btn btn-danger" data-act="delete-tab" id="btn-delete-tab" style="display:none;">🗑 ลบเรื่องนี้</button>
+        <button type="button" class="btn" data-act="export">⬇ ส่งออก JSON</button>
+        <button type="button" class="btn" data-act="import">⬆ นำเข้า JSON</button>
+        <input type="file" id="import-file" accept=".json,application/json" style="display:none;" />
+      </div>
+    </div>
+  </header>
+  <div id="store-warn">เบราว์เซอร์นี้บันทึกถาวรไม่ได้ (localStorage ใช้ไม่ได้) ข้อมูลที่เพิ่มจะหายเมื่อปิดหน้า กรุณากด "ส่งออก JSON" เก็บไว้</div>
+
+  <nav id="tab-bar" class="tab-bar"></nav>
+
+  <section class="filter-bar">
+    <div class="filter-top">
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="search-input" class="search-input" type="text" placeholder="พิมพ์ชื่อตัวละคร, ฉายา, หรือนักพากย์เพื่อค้นหาด่วน (กด /)..." />
+        <button id="search-clear" class="search-clear" type="button" style="display:none;">ล้าง</button>
+      </div>
+
+      <div class="controls-right">
+        <select id="sort-select" class="sort-select" title="เรียงลำดับตัวละคร">
+          <option value="importance">เรียงตามลำดับความสำคัญ (Rank)</option>
+          <option value="favorite">⭐ เรียงตามลำดับที่ชื่นชอบ</option>
+          <option value="nameAsc">ชื่อ A-Z</option>
+          <option value="nameDesc">ชื่อ Z-A</option>
+        </select>
+
+        <div class="view-switch" id="view-switch">
+          <button type="button" class="view-btn" data-view="grid4">4 ช่อง</button>
+          <button type="button" class="view-btn" data-view="grid5">5 ช่อง</button>
+          <button type="button" class="view-btn" data-view="grid8">8 ช่อง</button>
+          <button type="button" class="view-btn" data-view="table">ตาราง</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tag-row">
+      <div id="tag-list" class="tag-list"></div>
+      <div id="counter-text" class="counter-text"></div>
+    </div>
+  </section>
+
+  <div id="sources-bar" class="sources-bar" style="display:none;"></div>
+
+  <main class="content-wrap">
+    <div id="roster-content"></div>
+  </main>
+
+  <footer class="footer">
+    <span>กดปุ่ม <strong>/</strong> เพื่อค้นหาชื่อตัวละครด่วน • คลิกที่การ์ดเพื่อดูประวัติและโน้ตเพิ่มเติม</span>
+    <span>CharRoster • Offline Interactive Archive</span>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div id="modal-card" class="modal-card" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Add / Search Panel -->
+  <div id="panel-backdrop" class="modal-backdrop">
+    <div id="panel-card" class="modal-card" role="dialog" aria-modal="true"></div>
+  </div>
+  <div id="toast" role="status"></div>
+
+  <!-- Embedded JSON Payload for Offline Viewer & Round-Trip Re-Import -->
+  <script id="char-codex-data" type="application/json">{"tabs":[{"id":"tab-1796859041389","title":"แม่มดสุดแกร่งแห่งปฐพี ออกโรงแล้วค่ะ","category":"Anime","characters":[{"id":"cayna","nameEn":"Cayna","nameNative":"ケーナ","aliases":["Silver Ring Witch","Keiko Kagami","High Elf of the Ring"],"role":"Protagonist / High Elf Adventurer / Mage","description":"A former bedridden gamer who passed away and awakened 200 years later inside her favorite VRMMORPG, Leadale. As one of the legendary 13 Skill Masters possessing max level magic, she wanders the changed world while looking after her adopted NPC children.","voiceActor":"Eri Yukimura (JP) / Xanthe Huynh (EN)","imageUrl":"","importance":1,"tags":["Protagonist","High Elf","Mage","Skill Master"]},{"id":"kee","nameEn":"Kee","nameNative":"キー","aliases":["Support AI","System Fairy"],"role":"Navigator / Support Artificial Intelligence","description":"Cayna's personal system AI interface that transferred with her into the world of Leadale. Kee monitors Cayna's vitals, spells, and surroundings, frequently serving as the dry voice of reason.","voiceActor":"Yui Horie (JP) / Jenny Yokobori (EN)","imageUrl":"","importance":2,"tags":["Companion","Artificial Intelligence"]},{"id":"skargo","nameEn":"Skargo","nameNative":"スカルゴ","aliases":["High Priest","Mama's Boy"],"role":"Cayna's Eldest Adopted Son / High Priest of Felskeil","description":"A charismatic and revered High Elf priest who leads the capital's church. Despite his saintly public image, he is dramatically obsessed with Cayna, often earning harsh physical reprimands whenever his mother-worship goes too far.","voiceActor":"Daisuke Ono (JP) / Jonah Scott (EN)","imageUrl":"","importance":3,"tags":["Key Companion","Family","Cleric","High Elf"]},{"id":"mai-mai","nameEn":"Mai-Mai","nameNative":"マイマイ","aliases":["Headmistress","Principal"],"role":"Cayna's Adopted Daughter / Academy Headmistress","description":"A High Elf who serves as the respected principal of the Royal Magic Academy in Felskeil. Despite her high status and having a family of her own, she instantly reverts to a timid, crying child in Cayna's presence.","voiceActor":"Kaori Nazuka (JP) / Anne Yatco (EN)","imageUrl":"","importance":4,"tags":["Key Companion","Family","Mage","High Elf"]},{"id":"kartatz","nameEn":"Kartatz","nameNative":"カータツ","aliases":["Master Shipwright","Old Man Kartatz"],"role":"Cayna's Adopted Second Son / Master Craftsman","description":"A burly Dwarf artisan who manages the docks and ship construction in the capital city. He is the most sensible and level-headed of Cayna's three original foster children, though he still dreads her fiery temper.","voiceActor":"Tomokazu Sugita (JP) / Kyle Hebert (EN)","imageUrl":"","importance":5,"tags":["Key Companion","Family","Dwarf","Craftsman"]},{"id":"lytt","nameEn":"Lytt","nameNative":"リット","aliases":["Little Lytt"],"role":"Village Girl / Marelle's Daughter","description":"A cheerful young human girl living in the remote village inn where Cayna first awakens. Cayna cures her illness and forms an affectionate, older-sister bond with her.","voiceActor":"Kanon Takao (JP) / Sarah Anne Williams (EN)","imageUrl":"","importance":6,"tags":["Supporting Character","Villager"]},{"id":"marelle","nameEn":"Marelle","nameNative":"マレル","aliases":["Innkeeper"],"role":"Innkeeper of the Remote Village","description":"Lytt's warm and sensible mother who welcomes a bewildered Cayna into her establishment after she awakens. She helps orient Cayna to the state of the world centuries after the game's collapse.","voiceActor":"Tomoe Hanba (JP) / Dorothy Fahn (EN)","imageUrl":"","importance":7,"tags":["Supporting Character","Innkeeper"]},{"id":"luka","nameEn":"Luka","nameNative":"ルカ","aliases":["Cayna's Youngest Daughter"],"role":"Orphan / Cayna's Adopted Daughter","description":"A quiet and traumatized young human girl rescued by Cayna after a devastating monster assault on an isolated fishing village. Cayna officially adopts her, providing her with a safe home and a proper family.","voiceActor":"Kanon Takao (JP) / Kimberly Anne Campbell (EN)","imageUrl":"","importance":8,"tags":["Key Companion","Family"]},{"id":"caerick","nameEn":"Caerick","nameNative":"ケイリック","aliases":["Grandson","Merchant Prince"],"role":"Cayna's Grandson / Merchant","description":"Mai-Mai and Lopus's ambitious half-elf son who manages the family's extensive trading enterprise in Felskeil. He possesses sharp business instincts and is astonished by Cayna's boundless magical crafting abilities.","voiceActor":"Jun Fukushima (JP) / Bryce Papenbrook (EN)","imageUrl":"","importance":9,"tags":["Supporting Character","Family","Merchant","Half-Elf"]},{"id":"caerina","nameEn":"Caerina","nameNative":"ケイリナ","aliases":["Granddaughter"],"role":"Cayna's Granddaughter / Knight Apprentice","description":"Mai-Mai and Lopus's athletic half-elf daughter who trains under the Royal Guard. She is far more disciplined and earnest than her twin brother Caerick and holds deep admiration for her grandmother's strength.","voiceActor":"Azusa Tadokoro (JP) / Laura Stahl (EN)","imageUrl":"","importance":10,"tags":["Supporting Character","Family","Knight","Half-Elf"]},{"id":"lopus","nameEn":"Lopus","nameNative":"ロプス","aliases":["Son-in-Law"],"role":"Mai-Mai's Husband / Royal Academy Alchemy Teacher","description":"A mild-mannered human scholar and alchemist married to Mai-Mai. He respects Cayna greatly and frequently turns to her legendary knowledge to overcome challenging magical research hurdles.","voiceActor":"Daiki Nakamura (JP) / Keith Silverstein (EN)","imageUrl":"","importance":11,"tags":["Supporting Character","Family","Scholar"]},{"id":"elineh","nameEn":"Elineh","nameNative":"エーリネ","aliases":["Merchant Elineh"],"role":"Caravan Master / Merchant","description":"A friendly travelling merchant who hires Cayna as a caravan guard to travel toward the capital. He maintains good business ties with Cayna and helps connect her with major commercial hubs.","voiceActor":"Tomokazu Seki (JP) / Chris Cason (EN)","imageUrl":"","importance":12,"tags":["Supporting Character","Merchant"]},{"id":"mimily","nameEn":"Mimily","nameNative":"ミミリー","aliases":["The Laundress Mermaid"],"role":"Mermaid / Companion","description":"A gentle mermaid whom Cayna rescues and befriends after finding her washing clothes near a river. Cayna arranges a comfortable living arrangement for her in a specialized bathhouse.","voiceActor":"Yui Ninomiya (JP) / Sarah Williams (EN)","imageUrl":"","importance":13,"tags":["Supporting Character","Mermaid"]},{"id":"shining-saber","nameEn":"Shining Saber","nameNative":"シャイニングセイバー","aliases":["Leader of the Silver Moon","Knight Captain"],"role":"Knight Commander / Reincarnated Player","description":"A former VRMMO player and guildmaster of the Silver Moon Knights who, like Cayna, ended up reincarnated in Leadale. He recognizes Cayna's alias and aids her in dealing with local security and politics.","voiceActor":"Makoto Yasumura (JP) / Patrick Seitz (EN)","imageUrl":"","importance":14,"tags":["Supporting Character","Knight","Reincarnated Player"]},{"id":"cohral","nameEn":"Cohral","nameNative":"コーラル","aliases":["Priest Player"],"role":"Adventurer / Reincarnated Player","description":"Another former gamer trapped in the reality of Leadale who chose the clerical path. He shares past gaming memories with Cayna and provides insight into how other former players adapted to the world.","voiceActor":"Kentarou Kumagai (JP) / Sean Chiplock (EN)","imageUrl":"","importance":15,"tags":["Supporting Character","Cleric","Reincarnated Player"]},{"id":"quolkeh","nameEn":"Quolkeh","nameNative":"コルケ","aliases":["Warrior Quolkeh"],"role":"Warrior Adventurer / Reincarnated Player","description":"A pragmatic female warrior player reincarnated into Leadale who teams up with Cohral. She maintains a laid-back lifestyle while navigating the game world's permanent reality alongside fellow veterans.","voiceActor":"Reina Kondou (JP) / Lisa Ortiz (EN)","imageUrl":"","importance":16,"tags":["Supporting Character","Warrior","Reincarnated Player"]}],"sources":[],"createdAt":1796859041389,"lastUpdated":1796859041389}],"initialTabId":"tab-1796859041389","defaultViewMode":"grid5","defaultSortBy":"importance","exportedAt":1796859365258}</script>
+
+  <script>
+    (function () {
+      var dataEl = document.getElementById('char-codex-data');
+      var payload = {};
+      try {
+        payload = JSON.parse(dataEl.textContent || '{}');
+      } catch (e) {
+        payload = { tabs: [] };
+      }
+
+      // ===== User data layer (localStorage + JSON export/import) =====
+      // Embedded data (payload.tabs) is never modified. User additions live in localStorage
+      // and are layered on top by buildTabs().
+      var baselineTabs = Array.isArray(payload.tabs) ? payload.tabs : [];
+      var STORE_KEY = 'charroster.userdata.v1';
+      var EXTERNAL_WARN = 'ข้อมูลจากแหล่งภายนอก ยังไม่ได้ตรวจยืนยัน';
+      var storageOk = true;
+
+      function emptyUserData() {
+        return { format: 'charroster-user-data', version: 1, userTabs: [], userChars: {}, images: {}, fav: {} };
+      }
+      function cs(v, max) { return typeof v === 'string' ? v.slice(0, max) : ''; }
+      function csArr(v, n, max) {
+        if (!Array.isArray(v)) return [];
+        return v.filter(function (x) { return typeof x === 'string' && x; }).slice(0, n).map(function (x) { return x.slice(0, max); });
+      }
+      function sanitizeChar(c) {
+        if (!c || typeof c !== 'object') return null;
+        var name = cs(c.nameEn, 120).trim();
+        var id = cs(c.id, 80);
+        if (!name || !id) return null;
+        var out = {
+          id: id,
+          nameEn: name,
+          nameNative: cs(c.nameNative, 120),
+          aliases: csArr(c.aliases, 10, 80),
+          role: cs(c.role, 160),
+          description: cs(c.description, 1500),
+          voiceActor: cs(c.voiceActor, 200),
+          imageUrl: safeUrl(cs(c.imageUrl, 2000)),
+          importance: typeof c.importance === 'number' && isFinite(c.importance) ? c.importance : 99,
+          tags: csArr(c.tags, 12, 40),
+          userNotes: cs(c.userNotes, 1000)
+        };
+        if (c.external) out.external = true;
+        if (c.imageSource) out.imageSource = cs(c.imageSource, 80);
+        if (c.imageSourceUrl) out.imageSourceUrl = safeUrl(cs(c.imageSourceUrl, 2000));
+        if (c.imageLicense) {
+          out.imageFile = cs(c.imageFile, 200);
+          out.imageArtist = cs(c.imageArtist, 200);
+          out.imageLicense = cs(c.imageLicense, 80);
+          out.imageLicenseUrl = safeUrl(cs(c.imageLicenseUrl, 2000));
+        }
+        if (c.sourceName) out.sourceName = cs(c.sourceName, 80);
+        if (c.sourceUrl) out.sourceUrl = safeUrl(cs(c.sourceUrl, 2000));
+        return out;
+      }
+      function sanitizeUserData(raw) {
+        var out = emptyUserData();
+        if (!raw || typeof raw !== 'object') return out;
+        if (Array.isArray(raw.userTabs)) {
+          raw.userTabs.forEach(function (t) {
+            if (!t || typeof t !== 'object') return;
+            var id = cs(t.id, 80), title = cs(t.title, 160).trim();
+            if (id && title) out.userTabs.push({ id: id, title: title, category: cs(t.category, 60) || 'Custom', sources: [] });
+          });
+        }
+        if (raw.userChars && typeof raw.userChars === 'object') {
+          Object.keys(raw.userChars).forEach(function (tid) {
+            if (!Array.isArray(raw.userChars[tid])) return;
+            var list = raw.userChars[tid].map(sanitizeChar).filter(Boolean);
+            if (list.length) out.userChars[tid] = list;
+          });
+        }
+        if (raw.images && typeof raw.images === 'object') {
+          Object.keys(raw.images).forEach(function (cid) {
+            var im = raw.images[cid];
+            if (!im || typeof im !== 'object') return;
+            var u = safeUrl(cs(im.url, 2000));
+            if (u) {
+              var ent = { url: u, source: cs(im.source, 80), sourceUrl: safeUrl(cs(im.sourceUrl, 2000)) };
+              if (im.license) {
+                ent.file = cs(im.file, 200);
+                ent.artist = cs(im.artist, 200);
+                ent.license = cs(im.license, 80);
+                ent.licenseUrl = safeUrl(cs(im.licenseUrl, 2000));
+              }
+              out.images[cid] = ent;
+            }
+          });
+        }
+        if (raw.fav && typeof raw.fav === 'object') {
+          Object.keys(raw.fav).forEach(function (cid) {
+            var v = raw.fav[cid];
+            if (typeof v === 'number' && isFinite(v)) out.fav[cid] = v;
+            else if (v === false) out.fav[cid] = false;
+          });
+        }
+        return out;
+      }
+      function loadUserData() {
+        var s = null;
+        try { s = localStorage.getItem(STORE_KEY); } catch (e) { storageOk = false; return emptyUserData(); }
+        if (!s) return emptyUserData();
+        try { return sanitizeUserData(JSON.parse(s)); }
+        catch (e) {
+          try { localStorage.setItem(STORE_KEY + '.corrupt', s); } catch (e2) {}
+          return emptyUserData();
+        }
+      }
+      function saveUserData() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(userData));
+          return true;
+        } catch (e) {
+          storageOk = false;
+          updateStoreWarn();
+          return false;
+        }
+      }
+      var userData = loadUserData();
+
+      function buildTabs() {
+        var tabs = baselineTabs.map(function (t) {
+          var n = Object.assign({}, t);
+          n.characters = (Array.isArray(t.characters) ? t.characters : []).map(function (c) { return Object.assign({}, c); });
+          return n;
+        });
+        userData.userTabs.forEach(function (t) {
+          if (!tabs.some(function (x) { return x.id === t.id; })) {
+            tabs.push(Object.assign({}, t, { characters: [], userAdded: true }));
+          }
+        });
+        tabs.forEach(function (t) {
+          (userData.userChars[t.id] || []).forEach(function (c) {
+            if (!t.characters.some(function (x) { return x.id === c.id; })) {
+              t.characters.push(Object.assign({}, c, { userAdded: true }));
+            }
+          });
+          t.characters.forEach(function (c) {
+            var im = userData.images[c.id];
+            if (im) {
+              c.imageUrl = im.url;
+              c.imageSource = im.source;
+              c.imageSourceUrl = im.sourceUrl;
+              c.imageFile = im.file; c.imageArtist = im.artist;
+              c.imageLicense = im.license; c.imageLicenseUrl = im.licenseUrl;
+              c.imageAdded = true;
+            }
+            if (Object.prototype.hasOwnProperty.call(userData.fav, c.id)) {
+              var f = userData.fav[c.id];
+              c.isFavorite = !!f;
+              c.favoritedAt = f || undefined;
+            }
+          });
+        });
+        return tabs;
+      }
+
+      var state = {
+        tabs: buildTabs(),
+        activeTabId: payload.initialTabId || (baselineTabs[0] ? baselineTabs[0].id : ''),
+        viewMode: payload.defaultViewMode || 'grid5',
+        sortBy: payload.defaultSortBy || 'importance',
+        searchQuery: '',
+        selectedTag: 'all',
+        selectedCharId: null
+      };
+
+      var GRADIENTS = [
+        'linear-gradient(180deg, #1e293b 0%, #020617 100%)',
+        'linear-gradient(180deg, #1e3a8a 0%, #020617 100%)',
+        'linear-gradient(180deg, #4c1d95 0%, #020617 100%)',
+        'linear-gradient(180deg, #064e3b 0%, #020617 100%)',
+        'linear-gradient(180deg, #78350f 0%, #020617 100%)',
+        'linear-gradient(180deg, #881337 0%, #020617 100%)',
+        'linear-gradient(180deg, #164e63 0%, #020617 100%)',
+        'linear-gradient(180deg, #581c87 0%, #020617 100%)'
+      ];
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        var trimmed = url.trim();
+        if (/^https?:\/\//i.test(trimmed) || /^data:image\//i.test(trimmed)) {
+          return trimmed;
+        }
+        return '';
+      }
+
+      function getInitials(name) {
+        var str = String(name || '').trim();
+        if (!str) return '?';
+        var parts = str.split(/\s+/);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return str.slice(0, 2).toUpperCase();
+      }
+
+      function getGradient(name) {
+        var str = String(name || '');
+        var hash = 0;
+        for (var i = 0; i < str.length; i++) {
+          hash += str.charCodeAt(i);
+        }
+        return GRADIENTS[hash % GRADIENTS.length];
+      }
+
+      function renderAvatarHtml(char, compactMode) {
+        var url = safeUrl(char.imageUrl);
+        var initials = esc(getInitials(char.nameEn));
+        var grad = getGradient(char.nameEn);
+        var fallbackHtml =
+          '<div class="avatar-fallback" style="background:' + grad + ';">' +
+            '<div class="avatar-fallback-top"><span class="avatar-initials-pill">' + initials + '</span></div>' +
+            '<div>' +
+              (compactMode ? '' : '<div class="avatar-circle">' + initials + '</div>') +
+              '<div class="avatar-name">' + esc(char.nameEn) + '</div>' +
+              (char.nameNative && !compactMode ? '<div class="avatar-native">' + esc(char.nameNative) + '</div>' : '') +
+            '</div>' +
+            '<div class="avatar-footer">' + (compactMode ? '' : 'Character Profile') + '</div>' +
+          '</div>';
+
+        if (!url) return fallbackHtml;
+
+        return (
+          '<img class="portrait-img" src="' + esc(url) + '" alt="' + esc(char.nameEn) + '" referrerpolicy="no-referrer" loading="lazy" ' +
+          'onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" />' +
+          '<div class="avatar-fallback" style="display:none; background:' + grad + ';">' +
+            '<div class="avatar-fallback-top"><span class="avatar-initials-pill">' + initials + '</span></div>' +
+            '<div>' +
+              (compactMode ? '' : '<div class="avatar-circle">' + initials + '</div>') +
+              '<div class="avatar-name">' + esc(char.nameEn) + '</div>' +
+              (char.nameNative && !compactMode ? '<div class="avatar-native">' + esc(char.nameNative) + '</div>' : '') +
+            '</div>' +
+            '<div class="avatar-footer">' + (compactMode ? '' : 'Character Profile') + '</div>' +
+          '</div>'
+        );
+      }
+
+      function getActiveTab() {
+        for (var i = 0; i < state.tabs.length; i++) {
+          if (state.tabs[i].id === state.activeTabId) return state.tabs[i];
+        }
+        return state.tabs[0] || null;
+      }
+
+      function getFavoriteOrderMap(chars) {
+        var favs = chars
+          .filter(function (c) { return c.isFavorite && c.favoritedAt; })
+          .sort(function (a, b) { return (a.favoritedAt || 0) - (b.favoritedAt || 0); });
+        var map = {};
+        favs.forEach(function (c, idx) {
+          map[c.id] = idx + 1;
+        });
+        return map;
+      }
+
+      function getAvailableTags(tab) {
+        if (!tab || !Array.isArray(tab.characters)) return [];
+        var seen = {};
+        var list = [];
+        tab.characters.forEach(function (c) {
+          if (Array.isArray(c.tags)) {
+            c.tags.forEach(function (t) {
+              if (t && !seen[t]) {
+                seen[t] = true;
+                list.push(t);
+              }
+            });
+          }
+          if (c.role) {
+            c.role.split(/[\/|,\-]/).forEach(function (part) {
+              var p = part.trim();
+              if (p.length > 2 && p.length < 20 && !seen[p]) {
+                seen[p] = true;
+                list.push(p);
+              }
+            });
+          }
+        });
+        return list.slice(0, 10);
+      }
+
+      function getFilteredCharacters(tab) {
+        if (!tab || !Array.isArray(tab.characters)) return [];
+        var list = tab.characters.slice();
+        var q = state.searchQuery.trim().toLowerCase();
+
+        if (q) {
+          list = list.filter(function (c) {
+            return (
+              (c.nameEn && c.nameEn.toLowerCase().indexOf(q) !== -1) ||
+              (c.nameNative && c.nameNative.toLowerCase().indexOf(q) !== -1) ||
+              (c.role && c.role.toLowerCase().indexOf(q) !== -1) ||
+              (c.voiceActor && c.voiceActor.toLowerCase().indexOf(q) !== -1) ||
+              (c.description && c.description.toLowerCase().indexOf(q) !== -1) ||
+              (c.userNotes && c.userNotes.toLowerCase().indexOf(q) !== -1) ||
+              (Array.isArray(c.aliases) && c.aliases.some(function (a) { return a.toLowerCase().indexOf(q) !== -1; })) ||
+              (Array.isArray(c.tags) && c.tags.some(function (t) { return t.toLowerCase().indexOf(q) !== -1; }))
+            );
+          });
+        }
+
+        if (state.selectedTag === 'favorite') {
+          list = list.filter(function (c) { return !!c.isFavorite; });
+        } else if (state.selectedTag !== 'all') {
+          var tagLower = state.selectedTag.toLowerCase();
+          list = list.filter(function (c) {
+            return (
+              (Array.isArray(c.tags) && c.tags.some(function (t) { return t.toLowerCase().indexOf(tagLower) !== -1; })) ||
+              (c.role && c.role.toLowerCase().indexOf(tagLower) !== -1)
+            );
+          });
+        }
+
+        if (state.sortBy === 'favorite') {
+          list.sort(function (a, b) {
+            if (a.isFavorite && b.isFavorite) return (a.favoritedAt || 0) - (b.favoritedAt || 0);
+            if (a.isFavorite) return -1;
+            if (b.isFavorite) return 1;
+            return (a.importance || 99) - (b.importance || 99);
+          });
+        } else if (state.sortBy === 'nameAsc') {
+          list.sort(function (a, b) { return String(a.nameEn || '').localeCompare(String(b.nameEn || '')); });
+        } else if (state.sortBy === 'nameDesc') {
+          list.sort(function (a, b) { return String(b.nameEn || '').localeCompare(String(a.nameEn || '')); });
+        } else {
+          list.sort(function (a, b) { return (a.importance || 99) - (b.importance || 99); });
+        }
+
+        return list;
+      }
+
+      function toggleFavorite(charId) {
+        var tab = getActiveTab();
+        if (!tab) return;
+        tab.characters.forEach(function (c) {
+          if (c.id === charId) {
+            userData.fav[charId] = c.isFavorite ? false : Date.now();
+          }
+        });
+        commit();
+        if (state.selectedCharId === charId) {
+          openModal(charId);
+        }
+      }
+
+      function renderTabs() {
+        var bar = document.getElementById('tab-bar');
+        if (!bar) return;
+        bar.innerHTML = state.tabs.map(function (tab) {
+          var active = tab.id === state.activeTabId ? ' active' : '';
+          var count = Array.isArray(tab.characters) ? tab.characters.length : 0;
+          return (
+            '<button type="button" class="tab-btn' + active + '" data-tab-id="' + esc(tab.id) + '">' +
+              '<span>' + esc(tab.title) + '</span>' +
+              '<span class="tab-count">' + count + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderFilters(tab, filteredCount) {
+        var searchClear = document.getElementById('search-clear');
+        if (searchClear) {
+          searchClear.style.display = state.searchQuery ? 'inline-block' : 'none';
+        }
+
+        var sortEl = document.getElementById('sort-select');
+        if (sortEl) sortEl.value = state.sortBy;
+
+        var viewBtns = document.querySelectorAll('#view-switch .view-btn');
+        viewBtns.forEach(function (btn) {
+          if (btn.getAttribute('data-view') === state.viewMode) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+
+        var tagList = document.getElementById('tag-list');
+        var counterEl = document.getElementById('counter-text');
+        if (!tab) {
+          if (tagList) tagList.innerHTML = '';
+          if (counterEl) counterEl.textContent = '';
+          return;
+        }
+
+        var totalChars = tab.characters.length;
+        var favCount = tab.characters.filter(function (c) { return !!c.isFavorite; }).length;
+        var tags = getAvailableTags(tab);
+
+        var html =
+          '<button type="button" class="tag-btn' + (state.selectedTag === 'all' ? ' active' : '') + '" data-tag="all">ทั้งหมด (' + totalChars + ')</button>' +
+          '<button type="button" class="tag-btn fav-pill' + (state.selectedTag === 'favorite' ? ' active' : '') + '" data-tag="favorite">★ ชื่นชอบ (' + favCount + ')</button>';
+
+        tags.forEach(function (t) {
+          html += '<button type="button" class="tag-btn' + (state.selectedTag === t ? ' active' : '') + '" data-tag="' + esc(t) + '">#' + esc(t) + '</button>';
+        });
+
+        if (tagList) tagList.innerHTML = html;
+        if (counterEl) counterEl.textContent = 'แสดง ' + filteredCount + ' / ' + totalChars + ' คน';
+      }
+
+      function renderSources(tab) {
+        var bar = document.getElementById('sources-bar');
+        if (!bar) return;
+        if (!tab || !Array.isArray(tab.sources) || tab.sources.length === 0) {
+          bar.style.display = 'none';
+          bar.innerHTML = '';
+          return;
+        }
+        var links = tab.sources
+          .map(function (s) {
+            var u = safeUrl(s.url);
+            if (!u) return '';
+            return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title || u) + ' ↗</a>';
+          })
+          .filter(Boolean)
+          .join(' • ');
+        if (!links) {
+          bar.style.display = 'none';
+          return;
+        }
+        bar.style.display = 'flex';
+        bar.innerHTML = '<span>แหล่งข้อมูลอ้างอิง:</span>' + links;
+      }
+
+      function renderContent(tab, chars) {
+        var container = document.getElementById('roster-content');
+        if (!container) return;
+
+        if (!tab) {
+          container.innerHTML = '<div class="empty-state">ไม่มีข้อมูลตัวละครในไฟล์นี้</div>';
+          return;
+        }
+        if (chars.length === 0) {
+          container.innerHTML = '<div class="empty-state"><p>ไม่พบตัวละครที่ตรงกับคำค้นหาหรือตัวกรองนี้</p></div>';
+          return;
+        }
+
+        var favMap = getFavoriteOrderMap(tab.characters);
+
+        if (state.viewMode === 'table') {
+          var rows = chars.map(function (c, idx) {
+            var isFav = !!c.isFavorite;
+            var rankText = isFav ? '#' + (favMap[c.id] || 1) : '#' + (c.importance || idx + 1);
+            var aliasesHtml = Array.isArray(c.aliases) && c.aliases.length
+              ? '<div style="font-size:11px; color:#6B7280; margin-top:2px;">ฉายา: ' + esc(c.aliases.join(', ')) + '</div>'
+              : '';
+            var noteHtml = c.userNotes
+              ? '<div class="table-note">★ ' + esc(c.userNotes) + '</div>'
+              : '';
+
+            return (
+              '<tr class="char-row' + (isFav ? ' is-fav' : '') + '" data-char-id="' + esc(c.id) + '">' +
+                '<td style="text-align:center;">' +
+                  '<button type="button" class="fav-toggle-btn' + (isFav ? ' active' : '') + '" style="position:static; margin:0 auto;" data-fav-id="' + esc(c.id) + '" title="สลับสถานะชื่นชอบ">' +
+                    (isFav ? '★' : '☆') +
+                  '</button>' +
+                '</td>' +
+                '<td style="text-align:center;">' +
+                  '<span class="rank-badge' + (isFav ? ' fav' : '') + '">' + rankText + '</span>' +
+                '</td>' +
+                '<td><div class="table-avatar">' + renderAvatarHtml(c, true) + '</div></td>' +
+                '<td>' +
+                  '<div class="table-name">' + esc(c.nameEn) + '</div>' +
+                  (c.nameNative ? '<div class="char-name-native" style="margin-top:2px;">' + esc(c.nameNative) + '</div>' : '') +
+                  aliasesHtml +
+                '</td>' +
+                '<td><span class="table-role">' + esc(c.role || '-') + '</span></td>' +
+                '<td>' + esc(c.voiceActor && c.voiceActor !== 'N/A' ? c.voiceActor : '-') + '</td>' +
+                '<td style="color:#9CA3AF; max-width:320px;">' +
+                  '<div>' + esc(c.description || 'ไม่มีคำอธิบาย') + '</div>' +
+                  ((c.external || c.imageAdded) ? '<div class="ext-warn">⚠ ' + EXTERNAL_WARN + (c.imageSource ? ' · รูป: ' + esc(c.imageSource) : '') + '</div>' : '') +
+                  noteHtml +
+                '</td>' +
+              '</tr>'
+            );
+          }).join('');
+
+          container.innerHTML =
+            '<div class="table-wrap">' +
+              '<table>' +
+                '<thead><tr>' +
+                  '<th style="text-align:center; width:64px;">ชื่นชอบ</th>' +
+                  '<th style="text-align:center; width:56px;">#</th>' +
+                  '<th style="width:68px;">รูป</th>' +
+                  '<th>ชื่อ-นามสกุล</th>' +
+                  '<th>บทบาท</th>' +
+                  '<th>นักพากย์</th>' +
+                  '<th>คำอธิบาย & โน้ต</th>' +
+                '</tr></thead>' +
+                '<tbody>' + rows + '</tbody>' +
+              '</table>' +
+            '</div>';
+          return;
+        }
+
+        var cards = chars.map(function (c, idx) {
+          var isFav = !!c.isFavorite;
+          var rankText = isFav ? '★ #' + (favMap[c.id] || 1) : '#' + (c.importance || idx + 1);
+          var va = c.voiceActor && c.voiceActor !== 'N/A' ? c.voiceActor : '-';
+          if (state.viewMode === 'grid8' && va.indexOf('|') !== -1) {
+            va = va.split('|')[0].trim();
+          }
+
+          var hasImg = !!safeUrl(c.imageUrl);
+          var srcCap = hasImg && c.imageSource ? imgCaptionHtml(c) : '';
+          var extWarn = (c.external || c.imageAdded) ? '<div class="ext-warn">⚠ ' + EXTERNAL_WARN + '</div>' : '';
+
+          return (
+            '<div class="char-card' + (isFav ? ' is-fav' : '') + '" data-char-id="' + esc(c.id) + '">' +
+              '<div>' +
+                '<div class="portrait-box' + (srcCap ? ' has-src' : '') + '">' +
+                  renderAvatarHtml(c, false) +
+                  '<div class="portrait-overlay"></div>' +
+                  '<div class="rank-badge-wrap">' +
+                    '<span class="rank-badge' + (isFav ? ' fav' : '') + '">' + rankText + '</span>' +
+                    (c.userNotes ? '<span class="note-dot" title="มีโน้ตช่วยจำ">★</span>' : '') +
+                  '</div>' +
+                  '<button type="button" class="fav-toggle-btn' + (isFav ? ' active' : '') + '" data-fav-id="' + esc(c.id) + '" title="กดชื่นชอบ (กำหนดลำดับ)">' +
+                    (isFav ? '★' : '☆') +
+                  '</button>' +
+                  '<div class="role-pill-wrap"><span class="role-pill">' + esc(c.role || '-') + '</span></div>' +
+                '</div>' +
+                srcCap +
+                '<div class="char-name-en" title="' + esc(c.nameEn) + '">' + esc(c.nameEn) + (c.userAdded ? '<span class="badge-user">เพิ่มเอง</span>' : '') + '</div>' +
+                (c.nameNative ? '<div class="char-name-native">' + esc(c.nameNative) + '</div>' : '') +
+                '<div class="char-desc">' + esc(c.description || 'ไม่มีคำอธิบาย') + '</div>' +
+                extWarn +
+              '</div>' +
+              '<div class="card-footer">' +
+                '<div style="min-width:0; flex:1;">' +
+                  '<div class="va-label">Voice Actor</div>' +
+                  '<div class="va-value">' + esc(va) + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        container.innerHTML = '<div class="char-grid ' + esc(state.viewMode) + '">' + cards + '</div>';
+      }
+
+      function openModal(charId) {
+        var tab = getActiveTab();
+        if (!tab) return;
+        var char = null;
+        for (var i = 0; i < tab.characters.length; i++) {
+          if (tab.characters[i].id === charId) {
+            char = tab.characters[i];
+            break;
+          }
+        }
+        if (!char) return;
+        state.selectedCharId = charId;
+
+        var isFav = !!char.isFavorite;
+        var googleUrl = 'https://www.google.com/search?q=' + encodeURIComponent((tab.title || '') + ' ' + (char.nameEn || '') + ' wiki fandom');
+        var aliasesHtml = Array.isArray(char.aliases) && char.aliases.length
+          ? '<div class="pill-row"><span style="font-size:11px; color:#6B7280; align-self:center;">ฉายา:</span>' +
+            char.aliases.map(function (a) { return '<span class="pill">' + esc(a) + '</span>'; }).join('') +
+            '</div>'
+          : '';
+        var tagsHtml = Array.isArray(char.tags) && char.tags.length
+          ? '<div><div class="modal-section-label">หมวดหมู่ / สังกัด</div><div class="pill-row" style="margin-top:0;">' +
+            char.tags.map(function (t) { return '<span class="pill">#' + esc(t) + '</span>'; }).join('') +
+            '</div></div>'
+          : '';
+
+        var modalCard = document.getElementById('modal-card');
+        modalCard.innerHTML =
+          '<div class="modal-header">' +
+            '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+              '<span class="brand-badge">' + esc(tab.title) + '</span>' +
+              (char.importance ? '<span class="pill">Rank #' + esc(char.importance) + '</span>' : '') +
+              '<button type="button" id="modal-fav-btn" class="btn" style="' + (isFav ? 'background:#F59E0B; border-color:#F59E0B; color:#000;' : 'color:#FCD34D;') + '">' +
+                (isFav ? '★ ชื่นชอบแล้ว' : '☆ กดชื่นชอบ') +
+              '</button>' +
+            '</div>' +
+            '<button type="button" id="modal-close-x" class="btn-close" aria-label="ปิด">✕</button>' +
+          '</div>' +
+          '<div class="modal-body">' +
+            '<div class="modal-hero">' +
+              '<div style="flex-shrink:0; width:150px;">' +
+                '<div class="modal-portrait">' + renderAvatarHtml(char, false) + '</div>' +
+                (safeUrl(char.imageUrl) && char.imageSource ? '<div class="' + imgSrcClass(char) + '" style="margin-top:5px;">รูป: ' + imgCaptionInner(char) + '</div>' : '') +
+              '</div>' +
+              '<div class="modal-info">' +
+                '<div class="modal-title">' + esc(char.nameEn) + '</div>' +
+                (char.nameNative ? '<div class="modal-native">' + esc(char.nameNative) + '</div>' : '') +
+                '<div style="margin-top:10px;"><span class="table-role">' + esc(char.role || '-') + '</span></div>' +
+                '<div class="modal-box" style="margin-top:12px; padding:10px 12px;">' +
+                  '<span style="color:#6B7280; font-size:12px;">Voice Actor / Cast: </span>' +
+                  '<strong style="color:#fff;">' + esc(char.voiceActor || 'ไม่มีข้อมูลนักพากย์') + '</strong>' +
+                '</div>' +
+                aliasesHtml +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="modal-section-label">รายละเอียดบทบาท / ประวัติย่อ</div>' +
+              '<div class="modal-box">' + esc(char.description || 'ไม่มีข้อมูลสรุป') + '</div>' +
+            '</div>' +
+            ((char.external || char.imageAdded)
+              ? '<div class="warn-box">⚠ ' + EXTERNAL_WARN +
+                  (char.sourceUrl ? ' · ข้อความ: <a href="' + esc(char.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(char.sourceName || 'แหล่งที่มา') + ' ↗</a>' : '') +
+                  (char.imageSource ? ' · รูป: ' + imgCaptionInner(char) : '') +
+                  '<br><span style="font-size:11px; opacity:.85;">รูปและข้อความเป็นลิขสิทธิ์/เงื่อนไขของแหล่งที่มา แสดงผ่านลิงก์เดิม ไม่ได้เก็บสำเนา</span></div>'
+              : '') +
+            (char.userNotes
+              ? '<div><div class="modal-section-label">บันทึกช่วยจำส่วนตัว (Player Notes)</div><div class="modal-box">' + esc(char.userNotes) + '</div></div>'
+              : '') +
+            tagsHtml +
+          '</div>' +
+          '<div class="modal-footer">' +
+            (char.userAdded ? '<button type="button" id="modal-del-btn" class="btn btn-danger">🗑 ลบตัวละครนี้</button>' : '') +
+            (char.imageAdded ? '<button type="button" id="modal-clear-img" class="btn">ล้างรูปที่เพิ่ม</button>' : '') +
+            '<button type="button" id="modal-search-btn" class="btn">🔍 ค้นหารูป/ข้อมูลจากแหล่งสาธารณะ</button>' +
+            '<a class="btn" href="' + esc(googleUrl) + '" target="_blank" rel="noopener noreferrer">ค้นหาเพิ่มบน Google ↗</a>' +
+            '<button type="button" id="modal-close-done" class="btn btn-primary">เสร็จสิ้น</button>' +
+          '</div>';
+
+        document.getElementById('modal-backdrop').classList.add('open');
+      }
+
+      function closeModal() {
+        state.selectedCharId = null;
+        document.getElementById('modal-backdrop').classList.remove('open');
+      }
+
+      function render() {
+        var tab = getActiveTab();
+        var filtered = getFilteredCharacters(tab);
+        renderTabs();
+        renderFilters(tab, filtered.length);
+        renderSources(tab);
+        renderContent(tab, filtered);
+        var delBtn = document.getElementById('btn-delete-tab');
+        if (delBtn) delBtn.style.display = tab && tab.userAdded ? '' : 'none';
+        var addBtn = document.querySelector('[data-act="search-add"]');
+        if (addBtn) addBtn.disabled = !tab;
+      }
+
+      // ----- commit / helpers for user data -----
+      function commit() {
+        saveUserData();
+        state.tabs = buildTabs();
+        render();
+      }
+      function updateStoreWarn() {
+        var el = document.getElementById('store-warn');
+        if (el) el.style.display = storageOk ? 'none' : 'block';
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.style.display = 'none'; }, 4500);
+      }
+      function newId(prefix) {
+        return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      }
+      function imgCaptionInner(c) {
+        var u = safeUrl(c.imageSourceUrl);
+        if (c.imageLicense) {
+          // Wikimedia Commons: file name (link to file page), creator, license (link when available)
+          var lu = safeUrl(c.imageLicenseUrl);
+          var file = esc(c.imageFile || 'ไฟล์ต้นทาง');
+          return esc(c.imageSource || 'Wikimedia Commons') + ': ' +
+            (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + file + ' ↗</a>' : file) +
+            ' · ผู้สร้าง: ' + esc(c.imageArtist || 'ไม่ระบุ') +
+            ' · ใบอนุญาต: ' + (lu ? '<a href="' + esc(lu) + '" target="_blank" rel="noopener noreferrer">' + esc(c.imageLicense) + '</a>' : esc(c.imageLicense));
+        }
+        var name = esc(c.imageSource || 'แหล่งที่มา');
+        return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + name + ' ↗</a>' : name;
+      }
+      function imgSrcClass(c) {
+        return 'img-src' + (c.imageLicense ? ' img-src-full' : '');
+      }
+      function imgCaptionHtml(c) {
+        return '<div class="' + imgSrcClass(c) + '">รูป: ' + imgCaptionInner(c) + '</div>';
+      }
+      function findTab(id) {
+        for (var i = 0; i < state.tabs.length; i++) if (state.tabs[i].id === id) return state.tabs[i];
+        return null;
+      }
+
+      function addUserTab(title) {
+        var t = { id: newId('u-tab-'), title: title, category: 'Custom', sources: [] };
+        userData.userTabs.push(t);
+        state.activeTabId = t.id;
+        state.searchQuery = '';
+        state.selectedTag = 'all';
+        var input = document.getElementById('search-input');
+        if (input) input.value = '';
+        commit();
+        return t;
+      }
+      function deleteUserTab(tabId) {
+        userData.userTabs = userData.userTabs.filter(function (t) { return t.id !== tabId; });
+        (userData.userChars[tabId] || []).forEach(function (c) { delete userData.images[c.id]; delete userData.fav[c.id]; });
+        delete userData.userChars[tabId];
+        var rest = buildTabs();
+        state.activeTabId = rest[0] ? rest[0].id : '';
+        commit();
+      }
+      function addUserChar(tabId, fields) {
+        var tab = findTab(tabId);
+        if (!tab) return null;
+        var maxImp = 0;
+        tab.characters.forEach(function (c) { if (typeof c.importance === 'number' && c.importance < 99 && c.importance > maxImp) maxImp = c.importance; });
+        var raw = Object.assign({ id: newId('u-char-'), importance: maxImp + 1, role: '', description: '', tags: [], aliases: [] }, fields);
+        var ch = sanitizeChar(raw);
+        if (!ch) return null;
+        if (!userData.userChars[tabId]) userData.userChars[tabId] = [];
+        userData.userChars[tabId].push(ch);
+        commit();
+        return ch;
+      }
+      function deleteUserChar(tabId, charId) {
+        userData.userChars[tabId] = (userData.userChars[tabId] || []).filter(function (c) { return c.id !== charId; });
+        if (!userData.userChars[tabId].length) delete userData.userChars[tabId];
+        delete userData.images[charId];
+        delete userData.fav[charId];
+        commit();
+      }
+
+      // ----- Panel (add work / search) -----
+      var panelCtx = null;
+      var lastResults = [];
+      var searchSeq = 0;
+      var lastQuery = '';
+
+      function openPanel(html) {
+        document.getElementById('panel-card').innerHTML = html;
+        document.getElementById('panel-backdrop').classList.add('open');
+      }
+      function closePanel() {
+        panelCtx = null;
+        lastResults = [];
+        searchSeq++;
+        document.getElementById('panel-backdrop').classList.remove('open');
+      }
+      function panelHeader(title) {
+        return '<div class="modal-header"><strong style="color:#fff;">' + esc(title) + '</strong>' +
+          '<button type="button" class="btn-close" data-pact="close" aria-label="ปิด">✕</button></div>';
+      }
+
+      function openAddTabPanel() {
+        panelCtx = { mode: 'tab' };
+        openPanel(
+          panelHeader('เพิ่มเรื่อง / ผลงาน') +
+          '<div class="modal-body">' +
+            '<div class="modal-section-label">ชื่อเรื่อง</div>' +
+            '<div class="field-row"><input id="tab-title-input" class="text-input grow" type="text" maxlength="160" placeholder="เช่น ชื่อเรื่องอนิเมะ/เกม/นิยาย" /></div>' +
+            '<div class="status-line" id="panel-status"></div>' +
+          '</div>' +
+          '<div class="modal-footer">' +
+            '<button type="button" class="btn" data-pact="close">ยกเลิก</button>' +
+            '<button type="button" class="btn btn-primary" data-pact="create-tab">สร้างเรื่อง</button>' +
+          '</div>'
+        );
+        var inp = document.getElementById('tab-title-input');
+        if (inp) inp.focus();
+      }
+
+      function openSearchPanel(ctx) {
+        panelCtx = ctx;
+        lastResults = [];
+        var isImg = ctx.mode === 'image';
+        var tab = findTab(ctx.tabId);
+        openPanel(
+          panelHeader(isImg ? 'ค้นหารูป/ข้อมูลของ "' + ctx.query + '"' : 'ค้นหาตัวละครจากแหล่งสาธารณะ' + (tab ? ' → ' + tab.title : '')) +
+          '<div class="modal-body">' +
+            '<div class="warn-box">⚠ ' + EXTERNAL_WARN + ' (ค้นผ่าน Wikipedia / Fandom / Wikimedia Commons API โดยตรงจากเบราว์เซอร์ ไม่ใช้ API key · รูปแสดงผ่านลิงก์เดิม ไม่ได้ดาวน์โหลดเก็บ · Commons แสดงเฉพาะไฟล์ที่ใบอนุญาต CC/สาธารณสมบัติชัดเจน)</div>' +
+            '<div class="field-row">' +
+              '<input id="sp-query" class="text-input grow" type="text" maxlength="120" placeholder="ชื่อตัวละคร" value="' + esc(ctx.query || '') + '" />' +
+              '<select id="sp-source" class="sort-select">' +
+                '<option value="wp-en">Wikipedia (EN)</option>' +
+                '<option value="wp-th">Wikipedia (TH)</option>' +
+                '<option value="wp-ja">Wikipedia (JA)</option>' +
+                '<option value="fandom">Fandom (ระบุชื่อวิกิ)</option>' +
+                '<option value="commons">Wikimedia Commons (เฉพาะรูป)</option>' +
+              '</select>' +
+              '<input id="sp-wiki" class="text-input" type="text" maxlength="60" placeholder="ชื่อวิกิ เช่น naruto" style="display:none; width:170px;" />' +
+              '<button type="button" class="btn btn-primary" data-pact="search-go">ค้นหา</button>' +
+            '</div>' +
+            '<div class="status-line" id="panel-status"></div>' +
+            '<div class="result-list" id="sp-results"></div>' +
+          '</div>' +
+          '<div class="modal-footer">' +
+            (isImg ? '' : '<button type="button" class="btn" data-pact="manual-add" title="เพิ่มตัวละครด้วยชื่อที่พิมพ์ โดยไม่ใช้ผลค้นหา">＋ เพิ่มด้วยชื่อที่พิมพ์ (ไม่ใช้ผลค้นหา)</button>') +
+            '<button type="button" class="btn btn-primary" data-pact="close">ปิด</button>' +
+          '</div>'
+        );
+        var inp = document.getElementById('sp-query');
+        if (inp) inp.focus();
+      }
+
+      function setPanelStatus(msg, isErr) {
+        var el = document.getElementById('panel-status');
+        if (!el) return;
+        el.textContent = msg || '';
+        el.className = 'status-line' + (isErr ? ' err' : '');
+      }
+
+      function buildSearchUrl(src, q, wiki) {
+        var base, name, isFandom = src === 'fandom';
+        if (isFandom) {
+          wiki = String(wiki || '').trim().toLowerCase();
+          if (!/^[a-z0-9-]+(\/[a-z]{2,3}(-[a-z]+)?)?$/.test(wiki)) {
+            throw new Error('ชื่อวิกิ Fandom ไม่ถูกต้อง (ใช้ได้เฉพาะ a-z 0-9 และขีด เช่น naruto)');
+          }
+          var parts = wiki.split('/');
+          base = 'https://' + parts[0] + '.fandom.com' + (parts[1] ? '/' + parts[1] : '') + '/api.php';
+          name = 'Fandom: ' + parts[0];
+        } else {
+          var lang = src.split('-')[1];
+          if (!/^(en|th|ja)$/.test(lang)) throw new Error('แหล่งข้อมูลไม่ถูกต้อง');
+          base = 'https://' + lang + '.wikipedia.org/w/api.php';
+          name = 'Wikipedia (' + lang.toUpperCase() + ')';
+        }
+        var p = { action: 'query', format: 'json', origin: '*', generator: 'search', gsrsearch: q, gsrlimit: '6', gsrnamespace: '0', inprop: 'url', piprop: 'thumbnail', pithumbsize: '300' };
+        if (isFandom) {
+          // Fandom has no TextExtracts and returns empty search snippets: title + image + link only.
+          p.prop = 'pageimages|info';
+        } else {
+          p.prop = 'pageimages|extracts|info';
+          p.exintro = '1'; p.explaintext = '1'; p.exchars = '300'; p.exlimit = 'max';
+        }
+        var qs = Object.keys(p).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]); }).join('&');
+        return { url: base + '?' + qs, name: name };
+      }
+
+      function htmlToText(html) {
+        try {
+          return (new DOMParser().parseFromString(String(html || ''), 'text/html').body.textContent || '').trim();
+        } catch (e) { return ''; }
+      }
+
+      // Wikimedia Commons (free, no key). Only files with a clear CC / public-domain license are kept.
+      var COMMONS_NAME = 'Wikimedia Commons';
+      function buildCommonsUrl(q) {
+        var p = {
+          action: 'query', format: 'json', origin: '*', generator: 'search',
+          gsrsearch: q, gsrlimit: '12', gsrnamespace: '6',
+          prop: 'imageinfo', iiprop: 'url|extmetadata|mime', iiurlwidth: '300'
+        };
+        var qs = Object.keys(p).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]); }).join('&');
+        return 'https://commons.wikimedia.org/w/api.php?' + qs;
+      }
+      function isFreeLicense(name) {
+        // Accept: CC BY x.y, CC BY-SA x.y, CC0, public domain / PD-*. Reject NC/ND/unknown/"fair use".
+        return /^(CC[ -]BY(-SA)?[ -]\d|CC0|Public domain\b|PD[ -])/i.test(String(name || '').trim());
+      }
+      function mdVal(md, key, max) {
+        return md && md[key] && typeof md[key].value === 'string' ? htmlToText(md[key].value).slice(0, max) : '';
+      }
+      function parseCommons(json) {
+        var pages = json && json.query && json.query.pages ? Object.keys(json.query.pages).map(function (k) { return json.query.pages[k]; }) : [];
+        pages.sort(function (a, b) { return (a.index || 0) - (b.index || 0); });
+        var out = [], hidden = 0;
+        pages.forEach(function (pg) {
+          var ii = pg.imageinfo && pg.imageinfo[0];
+          if (!ii) { hidden++; return; }
+          var md = ii.extmetadata || {};
+          var license = mdVal(md, 'LicenseShortName', 80);
+          var thumb = /^https:\/\//i.test(ii.thumburl || '') ? ii.thumburl : (/^https:\/\//i.test(ii.url || '') && (ii.width || 99999) <= 800 ? ii.url : '');
+          if (!isFreeLicense(license) || !/^image\/(jpeg|png|gif|webp|svg\+xml)$/i.test(ii.mime || '') || !thumb || !safeUrl(ii.descriptionurl || '')) { hidden++; return; }
+          var file = cs(pg.title, 200).replace(/^File:/i, '');
+          out.push({
+            title: file,
+            url: safeUrl(ii.descriptionurl),
+            thumb: safeUrl(thumb),
+            extract: mdVal(md, 'ImageDescription', 300),
+            sourceName: COMMONS_NAME,
+            imageSource: COMMONS_NAME,
+            imageSourceUrl: safeUrl(ii.descriptionurl),
+            commons: {
+              file: file,
+              artist: mdVal(md, 'Artist', 160) || 'ไม่ระบุผู้สร้างบนหน้าไฟล์',
+              license: license,
+              licenseUrl: safeUrl(mdVal(md, 'LicenseUrl', 500))
+            }
+          });
+        });
+        out = out.slice(0, 6);
+        out.hiddenCount = hidden;
+        return out;
+      }
+
+      function fetchWikiJson(url) {
+        var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
+        return fetch(url, { mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctrl ? ctrl.signal : undefined })
+          .then(function (res) {
+            if (!res.ok) throw new Error('แหล่งข้อมูลตอบกลับ HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (json) {
+            clearTimeout(timer);
+            if (json && json.error) throw new Error('API error: ' + (json.error.info || json.error.code || 'unknown'));
+            return json;
+          })
+          .catch(function (err) {
+            clearTimeout(timer);
+            if (err && err.name === 'AbortError') throw new Error('หมดเวลา (12 วินาที) ไม่ได้รับคำตอบจากแหล่งข้อมูล');
+            if (err instanceof TypeError) throw new Error('เชื่อมต่อแหล่งข้อมูลไม่ได้ (ออฟไลน์ หรือถูกบล็อก CORS/เครือข่าย)');
+            throw err;
+          });
+      }
+
+      function searchPublic(src, q, wiki) {
+        if (src === 'commons') {
+          return fetchWikiJson(buildCommonsUrl(q)).then(parseCommons);
+        }
+        var built;
+        try { built = buildSearchUrl(src, q, wiki); } catch (e) { return Promise.reject(e); }
+        return fetchWikiJson(built.url).then(function (json) {
+          var pages = json && json.query && json.query.pages ? Object.keys(json.query.pages).map(function (k) { return json.query.pages[k]; }) : [];
+          pages.sort(function (a, b) { return (a.index || 0) - (b.index || 0); });
+          return pages.map(function (pg) {
+            var thumb = pg.thumbnail && /^https:\/\//i.test(pg.thumbnail.source || '') ? safeUrl(pg.thumbnail.source) : '';
+            var url = safeUrl(pg.fullurl || '');
+            return {
+              title: cs(pg.title, 120),
+              url: url,
+              thumb: thumb,
+              extract: cs(pg.extract || '', 400),
+              sourceName: built.name,
+              imageSource: thumb ? built.name : '',
+              imageSourceUrl: thumb ? url : ''
+            };
+          }).filter(function (r) { return r.title; });
+        });
+      }
+
+      // For results without an image, try one Commons search by the result's title (top free-license hit).
+      function commonsFallback(results, seq) {
+        var todo = results.filter(function (r) { return !r.thumb && r.title; }).slice(0, 4);
+        if (!todo.length) return Promise.resolve(0);
+        return Promise.all(todo.map(function (r) {
+          // Keep only a file whose name contains every word of the title (avoids unrelated pictures).
+          var toks = r.title.replace(/\([^)]*\)/g, ' ').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+          return searchPublic('commons', r.title).then(function (list) {
+            var h = null;
+            if (toks.length) {
+              for (var k = 0; k < list.length && !h; k++) {
+                var fn = list[k].title.toLowerCase();
+                if (toks.every(function (t) { return fn.indexOf(t) !== -1; })) h = list[k];
+              }
+            }
+            if (!h) return;
+            r.thumb = h.thumb; r.imageSource = h.imageSource; r.imageSourceUrl = h.imageSourceUrl;
+            r.commons = h.commons; r.imageGuess = true;
+          }).catch(function () { /* fallback is best-effort */ });
+        })).then(function () { return todo.filter(function (r) { return r.thumb; }).length; });
+      }
+
+      function renderResults(results) {
+        var box = document.getElementById('sp-results');
+        if (!box) return;
+        var isImg = panelCtx && panelCtx.mode === 'image';
+        box.innerHTML = results.map(function (r, i) {
+          return '<div class="result-item">' +
+            '<div class="result-thumb">' +
+              (r.thumb ? '<img src="' + esc(r.thumb) + '" alt="' + esc(r.title) + '" referrerpolicy="no-referrer" loading="lazy" />' : 'ไม่มีรูป') +
+            '</div>' +
+            '<div class="result-main">' +
+              '<div class="result-title">' + esc(r.title) + '</div>' +
+              '<div class="result-extract">' + (r.extract ? esc(r.extract) : '<em>ไม่มีคำอธิบายสั้นจากแหล่งนี้</em>') + '</div>' +
+              (r.commons
+                ? '<div class="result-lic">' + (r.imageGuess ? 'รูป: ' : 'ไฟล์: ') + imgCaptionInner({
+                    imageSource: r.imageSource, imageSourceUrl: r.imageSourceUrl, imageFile: r.commons.file,
+                    imageArtist: r.commons.artist, imageLicense: r.commons.license, imageLicenseUrl: r.commons.licenseUrl
+                  }) + '</div>'
+                : '') +
+              (r.imageGuess ? '<div class="result-guess">รูปนี้ค้นจาก Commons ตามชื่อ อาจไม่ใช่ตัวละครนี้ โปรดตรวจเอง</div>' : '') +
+              '<div class="result-actions">' +
+                (isImg
+                  ? '<button type="button" class="btn btn-primary" data-pact="pick" data-idx="' + i + '"' + (r.thumb ? '' : ' disabled title="ผลนี้ไม่มีรูป"') + '>ใช้รูปนี้</button>'
+                  : '<button type="button" class="btn btn-primary" data-pact="pick" data-idx="' + i + '">' +
+                      (r.sourceName === COMMONS_NAME ? '＋ เพิ่มตัวละครชื่อที่พิมพ์ โดยใช้รูปนี้' : '＋ เพิ่มเป็นตัวละคร') + '</button>') +
+                (r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.sourceName) + ' ↗</a>' : '<span>' + esc(r.sourceName) + '</span>') +
+                '<span style="color:#FCD34D;">⚠ ' + EXTERNAL_WARN + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function doPanelSearch() {
+        var q = (document.getElementById('sp-query').value || '').trim();
+        var src = document.getElementById('sp-source').value;
+        var wiki = document.getElementById('sp-wiki').value;
+        if (!q) { setPanelStatus('พิมพ์ชื่อตัวละครก่อน', true); return; }
+        var seq = ++searchSeq;
+        setPanelStatus('กำลังค้นหา "' + q + '" ...', false);
+        document.getElementById('sp-results').innerHTML = '';
+        lastQuery = q;
+        searchPublic(src, q, wiki).then(function (results) {
+          if (seq !== searchSeq) return;
+          lastResults = results;
+          if (!results.length) {
+            setPanelStatus(src === 'commons' && results.hiddenCount
+              ? 'พบไฟล์ ' + results.hiddenCount + ' รายการ แต่ไม่มีไฟล์ที่ใบอนุญาต CC/สาธารณสมบัติชัดเจน จึงไม่แสดง'
+              : 'ไม่พบผลลัพธ์ ลองเปลี่ยนคำค้น/แหล่งข้อมูล', true);
+            return;
+          }
+          var note = src === 'commons' && results.hiddenCount ? ' (ซ่อน ' + results.hiddenCount + ' ไฟล์ที่ใบอนุญาตไม่ชัดเจน)' : '';
+          setPanelStatus('พบ ' + results.length + ' รายการ' + note + ' · ' + EXTERNAL_WARN, false);
+          renderResults(results);
+          if (src === 'commons') return;
+          var missing = results.filter(function (r) { return !r.thumb; }).length;
+          if (!missing) return;
+          setPanelStatus('พบ ' + results.length + ' รายการ · ' + missing + ' รายการไม่มีรูป กำลังลองหารูปจาก Wikimedia Commons ... · ' + EXTERNAL_WARN, false);
+          return commonsFallback(results, seq).then(function (n) {
+            if (seq !== searchSeq) return;
+            renderResults(results);
+            setPanelStatus('พบ ' + results.length + ' รายการ · ' + (n ? 'ได้รูปจาก Commons เพิ่ม ' + n + ' รายการ (ค้นตามชื่อ โปรดตรวจว่าตรงตัวละคร)' : 'ไม่พบรูปที่ใบอนุญาตชัดเจนบน Commons') + ' · ' + EXTERNAL_WARN, false);
+          });
+        }).catch(function (err) {
+          if (seq !== searchSeq) return;
+          setPanelStatus('ค้นหาไม่สำเร็จ: ' + (err && err.message ? err.message : err), true);
+        });
+      }
+
+      function pickResult(idx) {
+        var r = lastResults[idx];
+        if (!r || !panelCtx) return;
+        if (panelCtx.mode === 'image') {
+          if (!r.thumb) return;
+          var ent = { url: r.thumb, source: r.imageSource || r.sourceName, sourceUrl: r.imageSourceUrl || r.url };
+          if (r.commons) { ent.file = r.commons.file; ent.artist = r.commons.artist; ent.license = r.commons.license; ent.licenseUrl = r.commons.licenseUrl; }
+          userData.images[panelCtx.charId] = ent;
+          var cid = panelCtx.charId;
+          closePanel();
+          commit();
+          toast('ตั้งรูปจาก ' + ent.source + ' แล้ว (ลิงก์รูปเดิม ไม่ได้เก็บสำเนา)');
+          if (state.selectedCharId === cid) openModal(cid);
+        } else {
+          var tabId = panelCtx.tabId;
+          var isCommons = r.sourceName === COMMONS_NAME;
+          var fields = {
+            // A Commons hit is a file, not a character: use the name the user typed and keep only the image.
+            nameEn: isCommons ? lastQuery : r.title, description: isCommons ? '' : r.extract, imageUrl: r.thumb,
+            imageSource: r.thumb ? (r.imageSource || r.sourceName) : '', imageSourceUrl: r.thumb ? (r.imageSourceUrl || r.url) : '',
+            external: true
+          };
+          if (!isCommons) { fields.sourceName = r.sourceName; fields.sourceUrl = r.url; }
+          if (r.thumb && r.commons) {
+            fields.imageFile = r.commons.file; fields.imageArtist = r.commons.artist;
+            fields.imageLicense = r.commons.license; fields.imageLicenseUrl = r.commons.licenseUrl;
+          }
+          var ch = addUserChar(tabId, fields);
+          closePanel();
+          toast(ch ? 'เพิ่ม "' + ch.nameEn + '" แล้ว · ' + EXTERNAL_WARN : 'เพิ่มไม่สำเร็จ');
+        }
+      }
+
+      // ----- Export / Import -----
+      function exportUserData() {
+        var out = Object.assign({}, userData, { exportedAt: new Date().toISOString() });
+        var blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        var d = new Date();
+        function p2(n) { return (n < 10 ? '0' : '') + n; }
+        a.href = URL.createObjectURL(blob);
+        a.download = 'charroster-userdata-' + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + '.json';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        var nTabs = userData.userTabs.length;
+        var nChars = Object.keys(userData.userChars).reduce(function (s, k) { return s + userData.userChars[k].length; }, 0);
+        toast('ส่งออกแล้ว: ' + nTabs + ' เรื่อง, ' + nChars + ' ตัวละครที่เพิ่มเอง');
+      }
+
+      function importUserData(file) {
+        if (!file) return;
+        if (file.size > 5 * 1024 * 1024) { toast('ไฟล์ใหญ่เกิน 5 MB'); return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+          var raw;
+          try { raw = JSON.parse(String(reader.result)); } catch (e) { toast('นำเข้าไม่สำเร็จ: ไฟล์ไม่ใช่ JSON'); return; }
+          if (!raw || raw.format !== 'charroster-user-data') { toast('นำเข้าไม่สำเร็จ: ไม่ใช่ไฟล์สำรองของ CharRoster'); return; }
+          var inc = sanitizeUserData(raw);
+          var addedTabs = 0, addedChars = 0;
+          inc.userTabs.forEach(function (t) {
+            if (!userData.userTabs.some(function (x) { return x.id === t.id; })) { userData.userTabs.push(t); addedTabs++; }
+          });
+          Object.keys(inc.userChars).forEach(function (tid) {
+            var cur = userData.userChars[tid] || (userData.userChars[tid] = []);
+            inc.userChars[tid].forEach(function (c) {
+              if (!cur.some(function (x) { return x.id === c.id; })) { cur.push(c); addedChars++; }
+            });
+          });
+          Object.keys(inc.images).forEach(function (k) { userData.images[k] = inc.images[k]; });
+          Object.keys(inc.fav).forEach(function (k) { userData.fav[k] = inc.fav[k]; });
+          commit();
+          toast('นำเข้าแล้ว: เพิ่ม ' + addedTabs + ' เรื่อง, ' + addedChars + ' ตัวละคร (รวมกับข้อมูลเดิม)');
+        };
+        reader.onerror = function () { toast('อ่านไฟล์ไม่สำเร็จ'); };
+        reader.readAsText(file);
+      }
+
+      // Event Listeners
+      document.getElementById('tab-bar').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-tab-id]');
+        if (!btn) return;
+        state.activeTabId = btn.getAttribute('data-tab-id');
+        state.searchQuery = '';
+        state.selectedTag = 'all';
+        var input = document.getElementById('search-input');
+        if (input) input.value = '';
+        render();
+      });
+
+      document.getElementById('search-input').addEventListener('input', function (e) {
+        state.searchQuery = e.target.value || '';
+        render();
+      });
+
+      document.getElementById('search-clear').addEventListener('click', function () {
+        state.searchQuery = '';
+        var input = document.getElementById('search-input');
+        if (input) input.value = '';
+        render();
+      });
+
+      document.getElementById('sort-select').addEventListener('change', function (e) {
+        state.sortBy = e.target.value;
+        render();
+      });
+
+      document.getElementById('view-switch').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-view]');
+        if (!btn) return;
+        state.viewMode = btn.getAttribute('data-view');
+        render();
+      });
+
+      document.getElementById('tag-list').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-tag]');
+        if (!btn) return;
+        state.selectedTag = btn.getAttribute('data-tag');
+        render();
+      });
+
+      document.getElementById('roster-content').addEventListener('click', function (e) {
+        var favBtn = e.target.closest('[data-fav-id]');
+        if (favBtn) {
+          e.stopPropagation();
+          toggleFavorite(favBtn.getAttribute('data-fav-id'));
+          return;
+        }
+        var card = e.target.closest('[data-char-id]');
+        if (card) {
+          openModal(card.getAttribute('data-char-id'));
+        }
+      });
+
+      document.getElementById('modal-backdrop').addEventListener('click', function (e) {
+        if (e.target.id === 'modal-backdrop') {
+          closeModal();
+        }
+      });
+
+      document.getElementById('modal-card').addEventListener('click', function (e) {
+        if (e.target.id === 'modal-close-x' || e.target.id === 'modal-close-done') {
+          closeModal();
+        } else if (e.target.id === 'modal-fav-btn' && state.selectedCharId) {
+          toggleFavorite(state.selectedCharId);
+        } else if (e.target.id === 'modal-search-btn' && state.selectedCharId) {
+          var tabS = getActiveTab();
+          var chS = tabS && tabS.characters.filter(function (c) { return c.id === state.selectedCharId; })[0];
+          if (chS) openSearchPanel({ mode: 'image', tabId: tabS.id, charId: chS.id, query: chS.nameEn });
+        } else if (e.target.id === 'modal-clear-img' && state.selectedCharId) {
+          var cidC = state.selectedCharId;
+          delete userData.images[cidC];
+          commit();
+          openModal(cidC);
+        } else if (e.target.id === 'modal-del-btn' && state.selectedCharId) {
+          var tabD = getActiveTab();
+          if (tabD && window.confirm('ลบตัวละครที่เพิ่มเองนี้? (ข้อมูลตัวละครเดิมในไฟล์ไม่ถูกแตะ)')) {
+            var cidD = state.selectedCharId;
+            closeModal();
+            deleteUserChar(tabD.id, cidD);
+          }
+        }
+      });
+
+      // Header actions
+      document.getElementById('header-actions').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        var act = btn.getAttribute('data-act');
+        var tab = getActiveTab();
+        if (act === 'add-tab') openAddTabPanel();
+        else if (act === 'search-add' && tab) openSearchPanel({ mode: 'add', tabId: tab.id, query: state.searchQuery || '' });
+        else if (act === 'delete-tab' && tab && tab.userAdded) {
+          if (window.confirm('ลบเรื่อง "' + tab.title + '" และตัวละครที่เพิ่มไว้ในเรื่องนี้? (ข้อมูลเดิมในไฟล์ไม่ถูกแตะ)')) deleteUserTab(tab.id);
+        }
+        else if (act === 'export') exportUserData();
+        else if (act === 'import') document.getElementById('import-file').click();
+      });
+      document.getElementById('import-file').addEventListener('change', function (e) {
+        var f = e.target.files && e.target.files[0];
+        importUserData(f);
+        e.target.value = '';
+      });
+
+      // Panel actions
+      document.getElementById('panel-backdrop').addEventListener('click', function (e) {
+        if (e.target.id === 'panel-backdrop') { closePanel(); return; }
+        var b = e.target.closest('[data-pact]');
+        if (!b) return;
+        var act = b.getAttribute('data-pact');
+        if (act === 'close') closePanel();
+        else if (act === 'search-go') doPanelSearch();
+        else if (act === 'pick') pickResult(parseInt(b.getAttribute('data-idx'), 10));
+        else if (act === 'create-tab') createTabFromPanel();
+        else if (act === 'manual-add') {
+          var q = (document.getElementById('sp-query').value || '').trim();
+          if (!q) { setPanelStatus('พิมพ์ชื่อตัวละครก่อน', true); return; }
+          var tabId = panelCtx && panelCtx.tabId;
+          var ch = addUserChar(tabId, { nameEn: q });
+          closePanel();
+          toast(ch ? 'เพิ่ม "' + ch.nameEn + '" แล้ว (พิมพ์เอง ไม่มีข้อมูลภายนอก)' : 'เพิ่มไม่สำเร็จ');
+        }
+      });
+      function createTabFromPanel() {
+        var title = (document.getElementById('tab-title-input').value || '').trim();
+        if (!title) { setPanelStatus('ใส่ชื่อเรื่องก่อน', true); return; }
+        closePanel();
+        addUserTab(title);
+        toast('เพิ่มเรื่อง "' + title + '" แล้ว');
+      }
+      document.getElementById('panel-backdrop').addEventListener('change', function (e) {
+        if (e.target.id === 'sp-source') {
+          document.getElementById('sp-wiki').style.display = e.target.value === 'fandom' ? '' : 'none';
+        }
+      });
+      document.getElementById('panel-backdrop').addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        if (e.target.id === 'sp-query' || e.target.id === 'sp-wiki') { e.preventDefault(); doPanelSearch(); }
+        else if (e.target.id === 'tab-title-input') { e.preventDefault(); createTabFromPanel(); }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (document.getElementById('panel-backdrop').classList.contains('open')) closePanel();
+          else closeModal();
+        } else if (e.key === '/' && document.activeElement && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          var input = document.getElementById('search-input');
+          if (input) input.focus();
+        }
+      });
+
+      updateStoreWarn();
+      render();
+    })();
+  </script>
+</body>
+</html>
