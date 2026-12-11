@@ -3,22 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>แม่มดสุดแกร่งแห่งปฐพี ออกโรงแล้วค่ะ — Character Codex</title>
+  <title>Character Codex · สมุดรวมตัวละคร</title>
+  <meta name="description" content="พิมพ์ชื่ออนิเมะ มังงะ ซีรีส์ หนัง หรือเกม แล้วระบบจะดึงรายชื่อตัวละครพร้อมรูป บทบาท และนักพากย์มาให้" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #0F1115;
-      --bg-surface: #16191F;
-      --bg-elevated: #1F2229;
-      --bg-hover: #2A2D35;
-      --border: #2A2D35;
-      --border-strong: #3A3F4B;
-      --text-main: #E0E0E0;
-      --text-muted: #9CA3AF;
-      --text-dim: #6B7280;
-      --blue: #2563EB;
-      --blue-light: #60A5FA;
-      --amber: #F59E0B;
-      --emerald: #10B981;
+      /* "Collector binder" palette: violet ink pages, sakura-pink actions, foil-gold ranks */
+      --bg-base: #17132E;
+      --bg-surface: #1F1A3D;
+      --bg-elevated: #2A2450;
+      --bg-hover: #352E62;
+      --border: #332C5C;
+      --border-strong: #4A4180;
+      --text-main: #EFEBFF;
+      --text-muted: #B0A9D6;
+      --text-dim: #8A83B5;
+      --blue: #FF5C9A;
+      --blue-light: #FFA3C6;
+      --amber: #FFC94D;
+      --emerald: #5EE6B8;
+      --font-display: "Mitr", "IBM Plex Sans Thai", sans-serif;
     }
 
     * {
@@ -31,7 +37,7 @@
       min-height: 100%;
       background-color: var(--bg-base);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", "Noto Sans", sans-serif;
+      font-family: "IBM Plex Sans Thai", -apple-system, "Segoe UI", "Noto Sans Thai", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -176,8 +182,8 @@
       color: var(--text-muted);
     }
     .tab-btn.active .tab-count {
-      background: rgba(37, 99, 235, 0.2);
-      border-color: rgba(59, 130, 246, 0.35);
+      background: rgba(255, 92, 154, 0.18);
+      border-color: rgba(255, 92, 154, 0.4);
       color: var(--blue-light);
     }
 
@@ -397,7 +403,7 @@
       border-radius: 8px;
     }
     .char-card:hover {
-      border-color: rgba(96, 165, 250, 0.7);
+      border-color: rgba(255, 163, 198, 0.75);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
     .char-card.is-fav {
@@ -576,7 +582,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      background: rgba(37, 99, 235, 0.9);
+      background: rgba(255, 92, 154, 0.92);
       color: #fff;
       font-size: 10px;
       font-weight: 600;
@@ -598,7 +604,7 @@
       font-size: 14px;
     }
     .char-card:hover .char-name-en {
-      color: #93C5FD;
+      color: var(--blue-light);
     }
     .char-name-native {
       font-size: 12px;
@@ -827,6 +833,7 @@
       margin-bottom: 6px;
     }
     .modal-box {
+      white-space: pre-line;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -858,7 +865,7 @@
       gap: 6px;
     }
     .btn:hover {
-      background: #353A45;
+      background: #40387A;
     }
     .btn-primary {
       background: var(--blue);
@@ -866,7 +873,7 @@
       color: #fff;
     }
     .btn-primary:hover {
-      background: #3B82F6;
+      background: #FF7AAE;
     }
     .btn-close {
       background: transparent;
@@ -1024,27 +1031,173 @@
       font-size: 12px;
       padding: 6px 20px;
     }
+
+    /* ===== v2 look: binder pages + the "add a story" slot ===== */
+    .brand-title, .modal-title, .char-name-en, .table-name, .wz-title, .tab-btn, .empty-title, .wz-card-title { font-family: var(--font-display); font-weight: 500; letter-spacing: 0; }
+    .header {
+      background:
+        radial-gradient(1200px 260px at 85% -60px, rgba(255, 92, 154, 0.16), transparent 70%),
+        var(--bg-surface);
+      padding: 18px 24px 16px;
+    }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 10px; font-size: 0;
+      background: transparent; position: relative;
+    }
+    .brand-logo::before, .brand-logo::after {
+      content: ""; position: absolute; width: 26px; height: 34px; border-radius: 5px; top: 5px;
+    }
+    .brand-logo::before { left: 4px; background: var(--amber); transform: rotate(-10deg); }
+    .brand-logo::after { left: 14px; background: var(--blue); transform: rotate(8deg); box-shadow: -2px 2px 0 rgba(0,0,0,.25); }
+    .brand-title { font-size: 22px; font-weight: 600; }
+    .brand-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .header-actions { gap: 8px; }
+    .header-actions .btn { padding: 7px 12px; font-size: 12px; }
+    .header-actions .btn-hero, .btn-hero {
+      font-family: var(--font-display);
+      font-size: 16px; font-weight: 500;
+      padding: 11px 22px 11px 16px;
+      border-radius: 999px;
+      border: none;
+      color: #2A0A1A;
+      background: linear-gradient(180deg, #FF8AB7 0%, var(--blue) 100%);
+      box-shadow: 0 6px 0 #B8326A, 0 10px 24px rgba(255, 92, 154, 0.35);
+      transform: translateY(-3px);
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    }
+    .btn-hero .plus {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: #2A0A1A; color: #FFC2DA; font-size: 18px; line-height: 1;
+    }
+    .header-actions .btn-hero:hover, .btn-hero:hover { filter: brightness(1.06); transform: translateY(-4px); box-shadow: 0 7px 0 #B8326A, 0 14px 28px rgba(255, 92, 154, 0.45); background: linear-gradient(180deg, #FF8AB7 0%, var(--blue) 100%); }
+    .header-actions .btn-hero:active, .btn-hero:active { transform: translateY(0); box-shadow: 0 2px 0 #B8326A; }
+    .btn-ghost { background: transparent; }
+    .btn:focus-visible, .tab-btn:focus-visible, .view-btn:focus-visible, .tag-btn:focus-visible, .wz-chip:focus-visible, .wz-card:focus-visible {
+      outline: 2px solid var(--amber); outline-offset: 2px;
+    }
+    .tab-bar { padding: 10px 20px 0; gap: 4px; }
+    .tab-btn { font-size: 14px; padding: 9px 16px; color: var(--text-muted); }
+    .tab-btn.active { color: #fff; box-shadow: inset 0 3px 0 var(--blue); }
+    .tab-add {
+      margin-left: 6px;
+      border: 1.5px dashed var(--border-strong);
+      border-bottom: none;
+      color: var(--blue-light);
+    }
+    .tab-add:hover { border-color: var(--blue); color: #fff; background: rgba(255, 92, 154, 0.1); }
+    .char-card { border-radius: 14px; background: linear-gradient(180deg, #241E47 0%, var(--bg-surface) 100%); }
+    .char-card .portrait-box { border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06); }
+    .char-name-en { font-size: 18px; }
+    .rank-badge { font-family: var(--font-display); background: rgba(23, 19, 46, 0.88); }
+    .va-label { text-transform: none; letter-spacing: 0; font-size: 10px; font-weight: 600; }
+    .search-input { border-radius: 999px; padding: 9px 56px 9px 36px; font-size: 14px; }
+    .search-icon { left: 13px; }
+    .sources-bar { padding: 8px 24px; font-size: 12px; }
+    .content-wrap { padding: 24px; }
+
+    /* Empty story: an open slot asking to be filled */
+    .empty-slot {
+      max-width: 640px; margin: 30px auto; padding: 36px 28px;
+      border: 2px dashed var(--border-strong); border-radius: 20px;
+      text-align: center; background: rgba(255, 255, 255, 0.02);
+    }
+    .empty-title { font-size: 22px; color: #fff; }
+    .empty-text { color: var(--text-muted); margin: 8px auto 20px; max-width: 46ch; line-height: 1.6; font-size: 14px; }
+    .empty-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    /* ===== Add-a-story wizard ===== */
+    .modal-card.wide { max-width: 920px; }
+    .wz-head { padding: 22px 24px 4px; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .wz-title { font-size: 24px; color: #fff; line-height: 1.25; }
+    .wz-sub { color: var(--text-muted); font-size: 14px; margin-top: 4px; line-height: 1.55; }
+    .wz-steps { display: flex; gap: 6px; padding: 12px 24px 0; flex-wrap: wrap; list-style: none; }
+    .wz-steps li {
+      font-size: 12px; color: var(--text-dim); padding: 4px 10px 4px 6px; border-radius: 999px;
+      background: var(--bg-elevated); display: inline-flex; gap: 6px; align-items: center;
+    }
+    .wz-steps li b {
+      width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--border-strong); color: #fff; font-size: 11px; font-weight: 700;
+    }
+    .wz-steps li.on { color: #fff; background: rgba(255, 92, 154, 0.18); }
+    .wz-steps li.on b { background: var(--blue); color: #2A0A1A; }
+    .wz-steps li.done b { background: var(--emerald); color: #0B2A20; }
+    .wz-search { display: flex; gap: 8px; flex-wrap: wrap; }
+    .wz-input {
+      flex: 1 1 300px; min-width: 0;
+      font-family: var(--font-display); font-size: 20px;
+      padding: 12px 18px; border-radius: 14px;
+      background: var(--bg-base); border: 2px solid var(--border-strong); color: #fff; outline: none;
+    }
+    .wz-input:focus { border-color: var(--blue); }
+    .wz-input::placeholder { color: var(--text-dim); }
+    .wz-go { font-size: 16px; padding: 0 24px; border-radius: 14px; font-family: var(--font-display); font-weight: 500; }
+    .wz-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .wz-chip {
+      background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--text-muted);
+      border-radius: 999px; padding: 6px 13px; font-size: 13px; cursor: pointer;
+    }
+    .wz-chip:hover { color: #fff; }
+    .wz-chip[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--bg-base); font-weight: 600; }
+    .wz-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+    .wz-card {
+      text-align: left; cursor: pointer; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      background: var(--bg-elevated); color: inherit; padding: 0; display: flex; flex-direction: column;
+      transition: transform .12s ease, border-color .12s ease;
+    }
+    .wz-card:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .wz-cover { aspect-ratio: 2 / 3; background: var(--bg-base); position: relative; overflow: hidden; }
+    .wz-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .wz-cover .wz-noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 10px; text-align: center; font-family: var(--font-display); color: var(--text-dim); font-size: 15px; }
+    .wz-src {
+      position: absolute; left: 6px; top: 6px; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: rgba(23, 19, 46, 0.88); color: #fff;
+    }
+    .wz-card-body { padding: 9px 10px 11px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+    .wz-card-title { font-size: 14px; color: #fff; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .wz-card-meta { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+    .wz-card-pick { margin-top: auto; padding-top: 6px; font-size: 12px; font-weight: 600; color: var(--blue-light); }
+    .wz-progress { padding: 30px 10px; text-align: center; }
+    .wz-progress .bar { height: 8px; border-radius: 999px; background: var(--bg-elevated); overflow: hidden; max-width: 360px; margin: 14px auto 0; }
+    .wz-progress .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--amber), var(--blue)); transition: width .3s ease; }
+    .wz-foot-note { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+    .linkish { background: none; border: none; color: var(--blue-light); cursor: pointer; padding: 0; font: inherit; text-decoration: underline; }
+    .skeleton { background: linear-gradient(90deg, var(--bg-elevated), var(--bg-hover), var(--bg-elevated)); background-size: 200% 100%; animation: sk 1.2s linear infinite; border-radius: 12px; aspect-ratio: 2 / 3.6; }
+    @keyframes sk { to { background-position: -200% 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .skeleton { animation: none; }
+      .btn-hero, .wz-card, .portrait-img { transition: none !important; }
+    }
+    @media (max-width: 640px) {
+      .header { padding: 14px 14px 12px; }
+      .header-actions { width: 100%; }
+      .header-actions .btn-hero { flex: 1 1 100%; justify-content: center; }
+      .wz-head, .wz-steps { padding-left: 16px; padding-right: 16px; }
+      .wz-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wz-go { flex: 1 1 100%; padding: 12px; }
+      .wz-title { font-size: 20px; }
+      .tag-list { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+      .tag-btn { white-space: nowrap; }
+      .content-wrap { padding: 14px; }
+    }
   </style>
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-logo">C</div>
+        <div class="brand-logo" aria-hidden="true">C</div>
         <div>
           <div class="brand-title-row">
-            <span class="brand-title">Character Codex</span>
-            <span class="brand-badge">Standalone Offline HTML</span>
+            <h1 class="brand-title">Character Codex</h1>
           </div>
-          <p class="brand-sub">ตารางข้อมูลตัวละครแบบไฟล์ HTML ออฟไลน์ (สามารถนำไฟล์นี้กลับเข้าแอปได้)</p>
+          <p class="brand-sub">พิมพ์ชื่อเรื่องที่ดู แล้วรับรายชื่อตัวละครพร้อมรูป บทบาท และนักพากย์</p>
         </div>
       </div>
-      <div class="header-meta">
-        ส่งออกเมื่อ: 10 ธ.ค. 2569 06:36
-      </div>
       <div class="header-actions" id="header-actions">
-        <button type="button" class="btn" data-act="add-tab">＋ เพิ่มเรื่อง</button>
-        <button type="button" class="btn" data-act="search-add">🔍 ค้นหา/เพิ่มตัวละคร</button>
+        <button type="button" class="btn btn-hero" data-act="add-tab"><span class="plus" aria-hidden="true">＋</span>เพิ่มเรื่อง</button>
+        <button type="button" class="btn" data-act="search-add">🔍 เพิ่มตัวละครทีละตัว</button>
         <button type="button" class="btn btn-danger" data-act="delete-tab" id="btn-delete-tab" style="display:none;">🗑 ลบเรื่องนี้</button>
         <button type="button" class="btn" data-act="export">⬇ ส่งออก JSON</button>
         <button type="button" class="btn" data-act="import">⬆ นำเข้า JSON</button>
@@ -1160,6 +1313,8 @@
           userNotes: cs(c.userNotes, 1000)
         };
         if (c.external) out.external = true;
+        if (c.castLabel) out.castLabel = true;
+        if (c.bulk) out.bulk = true;
         if (c.imageSource) out.imageSource = cs(c.imageSource, 80);
         if (c.imageSourceUrl) out.imageSourceUrl = safeUrl(cs(c.imageSourceUrl, 2000));
         if (c.imageLicense) {
@@ -1179,7 +1334,13 @@
           raw.userTabs.forEach(function (t) {
             if (!t || typeof t !== 'object') return;
             var id = cs(t.id, 80), title = cs(t.title, 160).trim();
-            if (id && title) out.userTabs.push({ id: id, title: title, category: cs(t.category, 60) || 'Custom', sources: [] });
+            if (!id || !title) return;
+            var srcs = Array.isArray(t.sources) ? t.sources.slice(0, 6).map(function (x) {
+              return x && typeof x === 'object' ? { title: cs(x.title, 80), url: safeUrl(cs(x.url, 2000)) } : null;
+            }).filter(function (x) { return x && x.url; }) : [];
+            var ut = { id: id, title: title, category: cs(t.category, 60) || 'Custom', sources: srcs };
+            if (t.ref) ut.ref = cs(t.ref, 80);
+            out.userTabs.push(ut);
           });
         }
         if (raw.userChars && typeof raw.userChars === 'object') {
@@ -1285,14 +1446,14 @@
       };
 
       var GRADIENTS = [
-        'linear-gradient(180deg, #1e293b 0%, #020617 100%)',
-        'linear-gradient(180deg, #1e3a8a 0%, #020617 100%)',
-        'linear-gradient(180deg, #4c1d95 0%, #020617 100%)',
-        'linear-gradient(180deg, #064e3b 0%, #020617 100%)',
-        'linear-gradient(180deg, #78350f 0%, #020617 100%)',
-        'linear-gradient(180deg, #881337 0%, #020617 100%)',
-        'linear-gradient(180deg, #164e63 0%, #020617 100%)',
-        'linear-gradient(180deg, #581c87 0%, #020617 100%)'
+        'linear-gradient(160deg, #3b2f7a 0%, #17132e 100%)',
+        'linear-gradient(160deg, #7a2f5c 0%, #17132e 100%)',
+        'linear-gradient(160deg, #2f5a7a 0%, #17132e 100%)',
+        'linear-gradient(160deg, #2f7a66 0%, #17132e 100%)',
+        'linear-gradient(160deg, #7a5a2f 0%, #17132e 100%)',
+        'linear-gradient(160deg, #5c2f7a 0%, #17132e 100%)',
+        'linear-gradient(160deg, #7a3a2f 0%, #17132e 100%)',
+        'linear-gradient(160deg, #2f3a7a 0%, #17132e 100%)'
       ];
 
       function esc(str) {
@@ -1342,7 +1503,7 @@
               '<div class="avatar-name">' + esc(char.nameEn) + '</div>' +
               (char.nameNative && !compactMode ? '<div class="avatar-native">' + esc(char.nameNative) + '</div>' : '') +
             '</div>' +
-            '<div class="avatar-footer">' + (compactMode ? '' : 'Character Profile') + '</div>' +
+            '<div class="avatar-footer">' + (compactMode ? '' : 'ยังไม่มีรูป') + '</div>' +
           '</div>';
 
         if (!url) return fallbackHtml;
@@ -1357,7 +1518,7 @@
               '<div class="avatar-name">' + esc(char.nameEn) + '</div>' +
               (char.nameNative && !compactMode ? '<div class="avatar-native">' + esc(char.nameNative) + '</div>' : '') +
             '</div>' +
-            '<div class="avatar-footer">' + (compactMode ? '' : 'Character Profile') + '</div>' +
+            '<div class="avatar-footer">' + (compactMode ? '' : 'ยังไม่มีรูป') + '</div>' +
           '</div>'
         );
       }
@@ -1482,7 +1643,8 @@
               '<span class="tab-count">' + count + '</span>' +
             '</button>'
           );
-        }).join('');
+        }).join('') +
+          '<button type="button" class="tab-btn tab-add" data-act="add-tab" title="เพิ่มเรื่องใหม่ แล้วดึงตัวละครให้อัตโนมัติ">＋ เพิ่มเรื่อง</button>';
       }
 
       function renderFilters(tab, filteredCount) {
@@ -1548,7 +1710,8 @@
           return;
         }
         bar.style.display = 'flex';
-        bar.innerHTML = '<span>แหล่งข้อมูลอ้างอิง:</span>' + links;
+        bar.innerHTML = '<span>แหล่งข้อมูลอ้างอิง:</span>' + links +
+          (tab.characters.some(function (c) { return c.bulk; }) ? '<span style="color:#FCD34D;">⚠ ' + EXTERNAL_WARN + '</span>' : '');
       }
 
       function renderContent(tab, chars) {
@@ -1557,6 +1720,18 @@
 
         if (!tab) {
           container.innerHTML = '<div class="empty-state">ไม่มีข้อมูลตัวละครในไฟล์นี้</div>';
+          return;
+        }
+        if (!tab.characters.length) {
+          container.innerHTML =
+            '<div class="empty-slot">' +
+              '<div class="empty-title">เรื่องนี้ยังไม่มีตัวละคร</div>' +
+              '<p class="empty-text">ให้ระบบค้นรายชื่อตัวละครของ "' + esc(tab.title) + '" จาก AniList, TVmaze และ Wikidata ให้เลย หรือจะเพิ่มทีละตัวเองก็ได้</p>' +
+              '<div class="empty-actions">' +
+                '<button type="button" class="btn btn-hero" data-empty="fill"><span class="plus" aria-hidden="true">＋</span>ค้นตัวละครให้อัตโนมัติ</button>' +
+                '<button type="button" class="btn" data-empty="one">เพิ่มทีละตัว</button>' +
+              '</div>' +
+            '</div>';
           return;
         }
         if (chars.length === 0) {
@@ -1632,7 +1807,8 @@
 
           var hasImg = !!safeUrl(c.imageUrl);
           var srcCap = hasImg && c.imageSource ? imgCaptionHtml(c) : '';
-          var extWarn = (c.external || c.imageAdded) ? '<div class="ext-warn">⚠ ' + EXTERNAL_WARN + '</div>' : '';
+          // Auto-filled rosters (bulk) carry the warning once in the sources bar instead of on every card.
+          var extWarn = ((c.external && !c.bulk) || c.imageAdded) ? '<div class="ext-warn">⚠ ' + EXTERNAL_WARN + '</div>' : '';
 
           return (
             '<div class="char-card' + (isFav ? ' is-fav' : '') + '" data-char-id="' + esc(c.id) + '">' +
@@ -1650,14 +1826,14 @@
                   '<div class="role-pill-wrap"><span class="role-pill">' + esc(c.role || '-') + '</span></div>' +
                 '</div>' +
                 srcCap +
-                '<div class="char-name-en" title="' + esc(c.nameEn) + '">' + esc(c.nameEn) + (c.userAdded ? '<span class="badge-user">เพิ่มเอง</span>' : '') + '</div>' +
+                '<div class="char-name-en" title="' + esc(c.nameEn) + '">' + esc(c.nameEn) + (c.userAdded && !c.bulk ? '<span class="badge-user">เพิ่มเอง</span>' : '') + '</div>' +
                 (c.nameNative ? '<div class="char-name-native">' + esc(c.nameNative) + '</div>' : '') +
                 '<div class="char-desc">' + esc(c.description || 'ไม่มีคำอธิบาย') + '</div>' +
                 extWarn +
               '</div>' +
               '<div class="card-footer">' +
                 '<div style="min-width:0; flex:1;">' +
-                  '<div class="va-label">Voice Actor</div>' +
+                  '<div class="va-label">' + (c.castLabel ? 'นักแสดง' : 'นักพากย์') + '</div>' +
                   '<div class="va-value">' + esc(va) + '</div>' +
                 '</div>' +
               '</div>' +
@@ -1717,7 +1893,7 @@
                 (char.nameNative ? '<div class="modal-native">' + esc(char.nameNative) + '</div>' : '') +
                 '<div style="margin-top:10px;"><span class="table-role">' + esc(char.role || '-') + '</span></div>' +
                 '<div class="modal-box" style="margin-top:12px; padding:10px 12px;">' +
-                  '<span style="color:#6B7280; font-size:12px;">Voice Actor / Cast: </span>' +
+                  '<span style="color:var(--text-dim); font-size:12px;">' + (char.castLabel ? 'นักแสดง: ' : 'นักพากย์: ') + '</span>' +
                   '<strong style="color:#fff;">' + esc(char.voiceActor || 'ไม่มีข้อมูลนักพากย์') + '</strong>' +
                 '</div>' +
                 aliasesHtml +
@@ -1846,6 +2022,29 @@
         commit();
         return ch;
       }
+      // Add many characters with a single save (auto-filled rosters can hold 50+).
+      function addUserChars(tabId, list) {
+        var tab = findTab(tabId);
+        if (!tab) return 0;
+        if (!userData.userChars[tabId]) userData.userChars[tabId] = [];
+        var have = Object.create(null);
+        tab.characters.forEach(function (c) { have[String(c.nameEn).toLowerCase()] = 1; });
+        var base = 0;
+        tab.characters.forEach(function (c) { if (typeof c.importance === 'number' && c.importance < 99 && c.importance > base) base = c.importance; });
+        var n = 0;
+        list.forEach(function (f) {
+          var key = String(f.nameEn || '').toLowerCase();
+          if (!key || have[key]) return;
+          var ch = sanitizeChar(Object.assign({ id: newId('u-char-'), role: '', description: '', tags: [], aliases: [] }, f, { importance: base + n + 1, bulk: true }));
+          if (!ch) return;
+          have[key] = 1;
+          userData.userChars[tabId].push(ch);
+          n++;
+        });
+        if (!userData.userChars[tabId].length) delete userData.userChars[tabId];
+        commit();
+        return n;
+      }
       function deleteUserChar(tabId, charId) {
         userData.userChars[tabId] = (userData.userChars[tabId] || []).filter(function (c) { return c.id !== charId; });
         if (!userData.userChars[tabId].length) delete userData.userChars[tabId];
@@ -1866,31 +2065,507 @@
       }
       function closePanel() {
         panelCtx = null;
+        wz = null;
         lastResults = [];
         searchSeq++;
         document.getElementById('panel-backdrop').classList.remove('open');
+        document.getElementById('panel-card').classList.remove('wide');
       }
       function panelHeader(title) {
         return '<div class="modal-header"><strong style="color:#fff;">' + esc(title) + '</strong>' +
           '<button type="button" class="btn-close" data-pact="close" aria-label="ปิด">✕</button></div>';
       }
 
-      function openAddTabPanel() {
-        panelCtx = { mode: 'tab' };
+      // ===== Add-a-story wizard =====
+      // 1) type a title  2) pick the right work  3) characters are pulled in automatically.
+      // Free public APIs called straight from the browser (no API key, nothing private in this file):
+      //   AniList GraphQL (anime / manga / light novels), TVmaze (TV series), Wikidata (films, games, books, Thai titles).
+      var WZ_TYPES = [
+        { id: 'auto', label: 'ไม่แน่ใจ / ทุกแบบ' },
+        { id: 'anime', label: 'อนิเมะ' },
+        { id: 'manga', label: 'มังงะ / นิยาย' },
+        { id: 'series', label: 'ซีรีส์' },
+        { id: 'movie', label: 'หนัง' },
+        { id: 'other', label: 'เกม / อื่นๆ' }
+      ];
+      var WZ_FORMAT_TH = { TV: 'อนิเมะทีวี', TV_SHORT: 'อนิเมะสั้น', MOVIE: 'อนิเมะเดอะมูฟวี่', SPECIAL: 'ตอนพิเศษ', OVA: 'OVA', ONA: 'ONA', MUSIC: 'MV', MANGA: 'มังงะ', NOVEL: 'ไลต์โนเวล', ONE_SHOT: 'มังงะตอนเดียว' };
+      var WZ_ROLE_TH = { MAIN: 'ตัวหลัก', SUPPORTING: 'ตัวสมทบ', BACKGROUND: 'ตัวประกอบ' };
+      var WZ_GENDER_TH = { Male: 'ชาย', Female: 'หญิง' };
+      var wz = null;
+      var wzSeq = 0;      // never reset, so a late answer from a closed wizard can never match a new one
+
+      function hasThai(t) { return /[฀-๿]/.test(t); }
+
+      function fetchJson(url, opts) {
+        var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+        var o = Object.assign({ mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' }, opts || {});
+        if (ctrl) o.signal = ctrl.signal;
+        return fetch(url, o).then(function (res) {
+          if (res.status === 429) throw new Error('แหล่งข้อมูลให้รอสักครู่ (เรียกถี่เกินไป) ลองใหม่ในอีก 1 นาที');
+          if (!res.ok) throw new Error('แหล่งข้อมูลตอบกลับ HTTP ' + res.status);
+          return res.json();
+        }).then(function (j) { clearTimeout(timer); return j; }, function (err) {
+          clearTimeout(timer);
+          if (err && err.name === 'AbortError') throw new Error('หมดเวลา ไม่ได้รับคำตอบจากแหล่งข้อมูล');
+          if (err instanceof TypeError) throw new Error('เชื่อมต่อแหล่งข้อมูลไม่ได้ (ออฟไลน์ หรือเครือข่ายบล็อก)');
+          throw err;
+        });
+      }
+      function anilist(query, vars) {
+        return fetchJson('https://graphql.anilist.co', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ query: query, variables: vars })
+        }).then(function (j) {
+          if (j && j.errors && j.errors.length) throw new Error('AniList: ' + (j.errors[0].message || 'error'));
+          return j.data;
+        });
+      }
+      function sparql(q) {
+        return fetchJson('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q), { headers: { 'Accept': 'application/sparql-results+json' } })
+          .then(function (j) { return (j && j.results && j.results.bindings) || []; });
+      }
+      function bv(b, k) { return b && b[k] ? String(b[k].value || '') : ''; }
+      function commonsThumb(u, w) {
+        u = String(u || '');
+        if (!/^https?:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\//i.test(u)) return '';
+        return u.replace(/^http:/i, 'https:') + '?width=' + (w || 300);
+      }
+      function cleanDesc(t, max) {
+        t = String(t || '')
+          .replace(/~![\s\S]*?!~/g, '')                 // AniList spoiler blocks
+          .replace(/<br\s*\/?>/gi, '\n');
+        // AniList puts profile facts first ("__Height:__ 180 cm"): keep the story text first, facts after it.
+        var facts = [], prose = [];
+        t.split('\n').forEach(function (line) {
+          var m = line.match(/^\s*__([^_]{1,30}?):?__:?\s*(.+)$/);
+          if (m) facts.push(m[1].replace(/:$/, '') + ': ' + m[2].trim());
+          else prose.push(line);
+        });
+        t = prose.join('\n').trim() + (facts.length ? '\n' + facts.join(' · ') : '');
+        t = htmlToText(t)
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')       // markdown links
+          .replace(/__([^_]+)__/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1')
+          .replace(/(^|\s)_([^_]+)_(?=\s|$|[.,])/g, '$1$2')
+          .replace(/[ \t]+/g, ' ').replace(/\n{2,}/g, '\n').trim();
+        max = max || 900;
+        if (t.length > max) {
+          var cut = t.slice(0, max);
+          var dot = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('.\n'));
+          t = (dot > max * 0.5 ? cut.slice(0, dot + 1) : cut) + ' …';
+        }
+        return t;
+      }
+
+      function wzStepsHtml(step) {
+        var names = ['พิมพ์ชื่อเรื่อง', 'เลือกเรื่องที่ใช่', 'ดึงตัวละครเข้าสมุด'];
+        return '<ol class="wz-steps">' + names.map(function (n, i) {
+          var cls = i + 1 === step ? 'on' : (i + 1 < step ? 'done' : '');
+          return '<li class="' + cls + '"><b>' + (i + 1 < step ? '✓' : (i + 1)) + '</b>' + n + '</li>';
+        }).join('') + '</ol>';
+      }
+
+      function openAddTabPanel(opts) {
+        opts = opts || {};
+        panelCtx = { mode: 'wizard' };
+        wz = { type: 'auto', results: [], seq: ++wzSeq, targetTabId: opts.targetTabId || null };
+        var target = wz.targetTabId ? findTab(wz.targetTabId) : null;
+        document.getElementById('panel-card').classList.add('wide');
         openPanel(
-          panelHeader('เพิ่มเรื่อง / ผลงาน') +
-          '<div class="modal-body">' +
-            '<div class="modal-section-label">ชื่อเรื่อง</div>' +
-            '<div class="field-row"><input id="tab-title-input" class="text-input grow" type="text" maxlength="160" placeholder="เช่น ชื่อเรื่องอนิเมะ/เกม/นิยาย" /></div>' +
-            '<div class="status-line" id="panel-status"></div>' +
+          '<div class="wz-head">' +
+            '<div>' +
+              '<h2 class="wz-title">' + (target ? 'ค้นตัวละครให้ "' + esc(target.title) + '"' : 'เพิ่มเรื่องใหม่') + '</h2>' +
+              '<p class="wz-sub">พิมพ์ชื่อเรื่องเป็นไทยหรืออังกฤษก็ได้ เลือกเรื่องที่ตรง แล้วระบบจะดึงรายชื่อตัวละคร รูป บทบาท และนักพากย์มาให้เอง</p>' +
+            '</div>' +
+            '<button type="button" class="btn-close" data-pact="close" aria-label="ปิด">✕</button>' +
           '</div>' +
-          '<div class="modal-footer">' +
-            '<button type="button" class="btn" data-pact="close">ยกเลิก</button>' +
-            '<button type="button" class="btn btn-primary" data-pact="create-tab">สร้างเรื่อง</button>' +
+          '<div id="wz-steps">' + wzStepsHtml(1) + '</div>' +
+          '<div class="modal-body">' +
+            '<div class="wz-search">' +
+              '<input id="wz-q" class="wz-input" type="text" maxlength="160" autocomplete="off" placeholder="เช่น Frieren, มหาเวทย์ผนึกมาร, Breaking Bad" value="' + esc(opts.query || '') + '" aria-label="ชื่อเรื่อง" />' +
+              '<button type="button" class="btn btn-primary wz-go" data-pact="wz-go">ค้นหาเรื่อง</button>' +
+            '</div>' +
+            '<div class="wz-chips" role="group" aria-label="ประเภทเรื่อง">' + WZ_TYPES.map(function (t) {
+              return '<button type="button" class="wz-chip" data-pact="wz-type" data-type="' + t.id + '" aria-pressed="' + (t.id === 'auto') + '">' + t.label + '</button>';
+            }).join('') + '</div>' +
+            '<div class="status-line" id="panel-status"></div>' +
+            '<div class="wz-results" id="wz-results"></div>' +
+          '</div>' +
+          '<div class="modal-footer" style="justify-content:space-between;">' +
+            '<span class="wz-foot-note">ข้อมูลจาก AniList, TVmaze และ Wikidata (ฟรี ไม่ต้องล็อกอิน) · ข้อมูลภายนอกยังไม่ได้ตรวจยืนยัน</span>' +
+            (target ? '' : '<button type="button" class="btn" data-pact="create-tab" title="สร้างเรื่องโดยไม่ค้นหา แล้วเพิ่มตัวละครเองทีละตัว">สร้างเรื่องเปล่า (เพิ่มตัวละครเอง)</button>') +
           '</div>'
         );
-        var inp = document.getElementById('tab-title-input');
-        if (inp) inp.focus();
+        var inp = document.getElementById('wz-q');
+        if (inp) { inp.focus(); inp.select(); }
+        if (opts.query) wzSearch();
+      }
+
+      function wzSetType(t) {
+        if (!wz) return;
+        wz.type = t;
+        Array.prototype.forEach.call(document.querySelectorAll('.wz-chip'), function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-type') === t));
+        });
+        if ((document.getElementById('wz-q').value || '').trim()) wzSearch();
+      }
+
+      // ----- step 1 → 2: find candidate works -----
+      function searchAniList(q, type) {
+        var t = type === 'anime' ? 'ANIME' : (type === 'manga' ? 'MANGA' : null);
+        // AniList returns nothing when type is passed as null, so the argument is only added when a type is chosen.
+        var query = 'query($s:String' + (t ? ',$t:MediaType' : '') + '){Page(perPage:8){media(search:$s,' + (t ? 'type:$t,' : '') + 'isAdult:false,sort:SEARCH_MATCH){' +
+          'id type format seasonYear startDate{year} title{romaji english native} coverImage{large} siteUrl}}}';
+        return anilist(query, t ? { s: q, t: t } : { s: q }).then(function (d) {
+          return ((d && d.Page && d.Page.media) || []).map(function (m) {
+            var title = (m.title && (m.title.english || m.title.romaji)) || '';
+            var year = m.seasonYear || (m.startDate && m.startDate.year) || '';
+            return {
+              src: 'anilist', srcName: 'AniList', id: m.id, title: title,
+              alt: m.title && m.title.native && m.title.native !== title ? m.title.native : (m.title && m.title.romaji !== title ? m.title.romaji : ''),
+              meta: [WZ_FORMAT_TH[m.format] || m.format || '', year].filter(Boolean).join(' · '),
+              cover: m.coverImage && m.coverImage.large ? safeUrl(m.coverImage.large) : '',
+              url: safeUrl(m.siteUrl || ''),
+              category: m.type === 'MANGA' ? (m.format === 'NOVEL' ? 'Novel' : 'Manga') : 'Anime'
+            };
+          }).filter(function (r) { return r.title; });
+        });
+      }
+      function searchTvmaze(q) {
+        return fetchJson('https://api.tvmaze.com/search/shows?q=' + encodeURIComponent(q)).then(function (list) {
+          return (list || []).slice(0, 6).map(function (x) {
+            var sh = x.show || {};
+            return {
+              src: 'tvmaze', srcName: 'TVmaze', id: sh.id, title: cs(sh.name, 160),
+              alt: '',
+              meta: ['ซีรีส์', sh.language || '', sh.premiered ? sh.premiered.slice(0, 4) : ''].filter(Boolean).join(' · '),
+              cover: sh.image && sh.image.medium ? safeUrl(sh.image.medium.replace(/^http:/, 'https:')) : '',
+              url: safeUrl(sh.url || ''), category: 'Series'
+            };
+          }).filter(function (r) { return r.title && r.id; });
+        });
+      }
+      // Wikidata: search by label in Thai or English, read labels (cheap, always works), then cover, year and
+      // how many characters / cast it lists (SPARQL, best-effort: if it is slow the results still show).
+      function searchWikidata(q) {
+        var lang = hasThai(q) ? 'th' : 'en';
+        var url = 'https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&type=item&limit=8' +
+          '&language=' + lang + '&uselang=' + lang + '&search=' + encodeURIComponent(q);
+        return fetchJson(url).then(function (j) {
+          var hits = ((j && j.search) || []).filter(function (h) { return /^Q\d+$/.test(h.id); });
+          if (!hits.length) return [];
+          var idList = hits.map(function (h) { return h.id; });
+          var labelsP = fetchJson('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=labels&languages=en|th|ja&ids=' + idList.join('|'))
+            .then(function (x) { return (x && x.entities) || {}; }, function () { return {}; });
+          var ids = idList.map(function (id) { return 'wd:' + id; }).join(' ');
+          var qq = 'SELECT ?item (SAMPLE(?img) AS ?image) (MIN(?y) AS ?year) (SAMPLE(?nc0) AS ?nc) (SAMPLE(?na0) AS ?na) WHERE {' +
+            ' VALUES ?item { ' + ids + ' }' +
+            ' OPTIONAL { ?item wdt:P18 ?img } OPTIONAL { ?item wdt:P577 ?d BIND(YEAR(?d) AS ?y) }' +
+            ' OPTIONAL { SELECT ?item (COUNT(DISTINCT ?c) AS ?nc0) WHERE { VALUES ?item { ' + ids + ' } ?item wdt:P674 ?c } GROUP BY ?item }' +
+            ' OPTIONAL { SELECT ?item (COUNT(DISTINCT ?a) AS ?na0) WHERE { VALUES ?item { ' + ids + ' } ?item wdt:P161 ?a } GROUP BY ?item }' +
+            ' } GROUP BY ?item';
+          var metaP = sparql(qq).catch(function () { return null; });
+          return Promise.all([labelsP, metaP]).then(function (res) {
+            var ents = res[0], rows = res[1];
+            var byId = Object.create(null);
+            (rows || []).forEach(function (b) { byId[bv(b, 'item').split('/').pop()] = b; });
+            function lab(id, l) { var e = ents[id]; return e && e.labels && e.labels[l] ? cs(e.labels[l].value, 160) : ''; }
+            return hits.map(function (h) {
+              var b = byId[h.id] || {};
+              // count -1 = unknown (SPARQL did not answer): keep the hit, it may still list characters.
+              var count = rows ? (parseInt(bv(b, 'nc'), 10) || 0) + (parseInt(bv(b, 'na'), 10) || 0) : -1;
+              var en = lab(h.id, 'en'), th = lab(h.id, 'th');
+              var desc = cs(h.description || '', 80);
+              var cat = /film|ภาพยนตร์|หนัง/i.test(desc) ? 'Movie' : (/game|เกม/i.test(desc) ? 'Game' : (/series|ซีรีส์|ละคร|television/i.test(desc) ? 'Series' : (/manga|มังงะ|novel|นิยาย|book|หนังสือ/i.test(desc) ? 'Manga' : 'Other')));
+              var isWork = cat !== 'Other' || /anime|อนิเมะ|การ์ตูน|comic/i.test(desc);
+              return {
+                src: 'wikidata', srcName: 'Wikidata', id: h.id,
+                title: (lang === 'th' && th) ? th : (en || cs(h.label, 160)),
+                alt: lang === 'th' ? en : (th || lab(h.id, 'ja')),
+                enTitle: en, isWork: isWork,
+                meta: [desc, bv(b, 'year')].filter(Boolean).join(' · '),
+                cover: commonsThumb(bv(b, 'image'), 300),
+                url: 'https://www.wikidata.org/wiki/' + h.id,
+                count: count, category: cat
+              };
+            });
+          });
+        });
+      }
+
+      function wzSearch() {
+        if (!wz) return;
+        var q = (document.getElementById('wz-q').value || '').trim();
+        if (!q) { setPanelStatus('พิมพ์ชื่อเรื่องก่อน', true); return; }
+        var seq = wz.seq = ++wzSeq, type = wz.type;
+        var box = document.getElementById('wz-results');
+        box.innerHTML = new Array(6).join('<div class="skeleton"></div>');
+        setPanelStatus('กำลังค้นหา "' + q + '" ...', false);
+        document.getElementById('wz-steps').innerHTML = wzStepsHtml(1);
+
+        var useAni = type === 'auto' || type === 'anime' || type === 'manga';
+        var useTv = type === 'auto' || type === 'series';
+        var useWd = type !== 'anime' && type !== 'manga' || hasThai(q);
+        var errors = [];
+        function safe(p) { return p.catch(function (e) { errors.push(e && e.message ? e.message : String(e)); return []; }); }
+
+        // A Thai title is first looked up on Wikidata to get its English name for AniList / TVmaze.
+        var wdP = useWd || hasThai(q) ? safe(searchWikidata(q)) : Promise.resolve([]);
+        var enQ = hasThai(q)
+          ? wdP.then(function (wd) {
+              var withEn = wd.filter(function (r) { return r.enTitle; });
+              var h = withEn.filter(function (r) { return r.count > 0; })[0] || withEn.filter(function (r) { return r.isWork; })[0] || withEn[0];
+              return h ? h.enTitle : '';
+            })
+          : Promise.resolve(q);
+        var aniP = enQ.then(function (eq) { return useAni && eq ? safe(searchAniList(eq, type)) : []; });
+        var tvP = enQ.then(function (eq) { return useTv && eq ? safe(searchTvmaze(eq)) : []; });
+
+        Promise.all([aniP, tvP, wdP]).then(function (all) {
+          if (!wz || seq !== wz.seq) return;
+          var wd = all[2].filter(function (r) { return r.count !== 0; });
+          if (type === 'movie') wd.sort(function (a, b) { return (b.category === 'Movie') - (a.category === 'Movie'); });
+          var list = type === 'movie' || type === 'other' ? wd.concat(all[0], all[1]) : all[0].concat(all[1], wd);
+          wz.results = list.slice(0, 18);
+          wz.query = q;
+          wz.errors = errors;
+          if (!wz.results.length) {
+            box.innerHTML = '';
+            setPanelStatus(errors.length
+              ? 'ค้นหาไม่สำเร็จ: ' + errors[0]
+              : 'ไม่พบเรื่องที่มีรายชื่อตัวละคร ลองพิมพ์ชื่อภาษาอังกฤษ หรือเปลี่ยนประเภทด้านบน', true);
+            return;
+          }
+          setPanelStatus('พบ ' + wz.results.length + ' เรื่อง กดเลือกเรื่องที่ตรงกับที่ดู' + (errors.length ? ' (บางแหล่งไม่ตอบ: ' + errors[0] + ')' : ''), false);
+          wzRenderResults();
+        });
+      }
+      function wzRenderResults() {
+        var box = document.getElementById('wz-results');
+        if (!box || !wz) return;
+        document.getElementById('wz-steps').innerHTML = wzStepsHtml(2);
+        box.innerHTML = wz.results.map(function (r, i) {
+            return '<button type="button" class="wz-card" data-pact="wz-pick" data-idx="' + i + '">' +
+              '<div class="wz-cover">' +
+                (r.cover ? '<img src="' + esc(r.cover) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />' : '') +
+                '<div class="wz-noimg"' + (r.cover ? ' style="z-index:-1"' : '') + '>' + esc(r.title) + '</div>' +
+                '<span class="wz-src">' + esc(r.srcName) + '</span>' +
+              '</div>' +
+              '<div class="wz-card-body">' +
+                '<div class="wz-card-title">' + esc(r.title) + '</div>' +
+                (r.alt ? '<div class="wz-card-meta">' + esc(r.alt) + '</div>' : '') +
+                (r.meta ? '<div class="wz-card-meta">' + esc(r.meta) + '</div>' : '') +
+                (r.count > 0 ? '<div class="wz-card-meta">มีรายชื่อ ~' + r.count + ' คน</div>' : '') +
+                '<div class="wz-card-pick">เลือกเรื่องนี้</div>' +
+              '</div>' +
+            '</button>';
+          }).join('');
+      }
+
+      // ----- step 2 → 3: pull characters -----
+      function fetchAniListChars(id, onPage) {
+        var query = 'query($id:Int,$p:Int){Media(id:$id){characters(page:$p,perPage:25,sort:[ROLE,RELEVANCE,ID]){pageInfo{hasNextPage} edges{role ' +
+          'jp:voiceActors(language:JAPANESE,sort:[RELEVANCE,ID]){name{full}} en:voiceActors(language:ENGLISH,sort:[RELEVANCE,ID]){name{full}} ' +
+          'node{id siteUrl name{full native alternative} image{large} description gender}}}}}';
+        var buckets = [], got = 0;
+        function page(p) {
+          var out = buckets[p] = [];
+          return anilist(query, { id: id, p: p }).then(function (d) {
+            var c = d && d.Media && d.Media.characters;
+            var edges = (c && c.edges) || [];
+            edges.forEach(function (e) {
+              var n = e.node || {};
+              var name = n.name && n.name.full;
+              if (!name) return;
+              var jp = e.jp && e.jp[0] && e.jp[0].name ? e.jp[0].name.full : '';
+              var en = e.en && e.en[0] && e.en[0].name ? e.en[0].name.full : '';
+              var role = WZ_ROLE_TH[e.role] || '';
+              var img = n.image && n.image.large ? safeUrl(n.image.large) : '';
+              out.push({
+                nameEn: name,
+                nameNative: (n.name && n.name.native) || '',
+                aliases: ((n.name && n.name.alternative) || []).filter(Boolean).slice(0, 6),
+                role: role,
+                description: cleanDesc(n.description),
+                voiceActor: [jp ? jp + ' (JP)' : '', en ? en + ' (EN)' : ''].filter(Boolean).join(' / '),
+                imageUrl: img, imageSource: img ? 'AniList' : '', imageSourceUrl: img ? safeUrl(n.siteUrl || '') : '',
+                tags: [role, WZ_GENDER_TH[n.gender] || ''].filter(Boolean),
+                sourceName: 'AniList', sourceUrl: safeUrl(n.siteUrl || ''), external: true
+              });
+            });
+            got += out.length;
+            if (onPage) onPage(got);
+            return !!(c && c.pageInfo && c.pageInfo.hasNextPage);
+          });
+        }
+        // Page 1 first (main cast); pages 2-3 together to keep the wait short. A later page that fails is skipped.
+        return page(1).then(function (more) {
+          if (!more) return;
+          return Promise.all([page(2), page(3)].map(function (pr) { return pr.catch(function () { return false; }); }));
+        }).then(function () {
+          var seen = Object.create(null);
+          return [].concat.apply([], buckets.filter(Boolean)).filter(function (c) { var k = c.nameEn.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
+        });
+      }
+      function fetchTvmazeChars(id) {
+        return fetchJson('https://api.tvmaze.com/shows/' + encodeURIComponent(id) + '/cast').then(function (list) {
+          var seen = Object.create(null);
+          return (list || []).map(function (x) {
+            var ch = x.character || {}, pe = x.person || {};
+            if (!ch.name || seen[ch.name]) return null;
+            seen[ch.name] = 1;
+            var im = (ch.image && ch.image.medium) || (pe.image && pe.image.medium) || '';
+            im = safeUrl(String(im).replace(/^http:/, 'https:'));
+            return {
+              nameEn: ch.name, role: x.voice ? 'ตัวละคร (พากย์เสียง)' : 'ตัวละคร', description: '',
+              voiceActor: pe.name || '', castLabel: !x.voice,
+              imageUrl: im, imageSource: im ? (ch.image ? 'TVmaze' : 'TVmaze (ภาพนักแสดง)') : '', imageSourceUrl: im ? safeUrl(ch.url || pe.url || '') : '',
+              tags: ['นักแสดงหลัก'],
+              sourceName: 'TVmaze', sourceUrl: safeUrl(ch.url || ''), external: true
+            };
+          }).filter(Boolean);
+        });
+      }
+      function fetchWikidataChars(qid) {
+        if (!/^Q\d+$/.test(qid)) return Promise.resolve([]);
+        // Every OPTIONAL that reads ?c sits inside the block that binds it: an unbound ?c would match all of Wikidata.
+        var charInfo = ' OPTIONAL { ?c wdt:P18 ?img } OPTIONAL { ?c rdfs:label ?ja FILTER(LANG(?ja) = "ja") }';
+        var q = 'SELECT ?kind ?c ?cLabel ?cDescription ?cname ?ja ?img ?aimg ?actorLabel WHERE {' +
+          ' { wd:' + qid + ' wdt:P674 ?c . BIND("char" AS ?kind)' + charInfo + ' }' +
+          ' UNION { wd:' + qid + ' p:P161 ?st . ?st ps:P161 ?actor . BIND("cast" AS ?kind)' +
+          '   OPTIONAL { ?st pq:P453 ?c .' + charInfo + ' } OPTIONAL { ?st pq:P4633 ?cname } OPTIONAL { ?actor wdt:P18 ?aimg } }' +
+          ' SERVICE wikibase:label { bd:serviceParam wikibase:language "en,th,ja". } } LIMIT 400';
+        return sparql(q).then(function (rows) {
+          var out = [], seen = Object.create(null), actorsOnly = [];
+          rows.forEach(function (b) {
+            var cast = bv(b, 'kind') === 'cast';
+            var name = bv(b, 'cname') || (bv(b, 'c') ? bv(b, 'cLabel') : '');
+            if (/^Q\d+$/.test(name)) name = '';             // no English label
+            var actor = cast ? bv(b, 'actorLabel') : '';
+            if (/^Q\d+$/.test(actor)) actor = '';
+            if (!name) { if (actor && !seen['a:' + actor]) { seen['a:' + actor] = 1; actorsOnly.push({ actor: actor, aimg: bv(b, 'aimg') }); } return; }
+            var key = name.toLowerCase();
+            if (seen[key]) {
+              // Same character listed under "characters" and under "cast": add the actor to the first entry.
+              var prev = seen[key];
+              if (actor && !prev.voiceActor) {
+                prev.voiceActor = actor; prev.castLabel = true; prev.role = 'ตัวละคร'; prev.tags = ['นักแสดง'];
+                if (!prev.imageUrl && bv(b, 'aimg')) {
+                  prev.imageUrl = commonsThumb(bv(b, 'aimg'), 400);
+                  prev.imageSource = prev.imageUrl ? 'Wikimedia Commons (ภาพนักแสดง)' : '';
+                  prev.imageSourceUrl = prev.imageUrl ? safeUrl(bv(b, 'aimg').replace(/^http:/, 'https:')) : '';
+                }
+              }
+              return;
+            }
+            var img = commonsThumb(bv(b, 'img'), 400), isActorImg = false;
+            if (!img && bv(b, 'aimg')) { img = commonsThumb(bv(b, 'aimg'), 400); isActorImg = true; }
+            var cid = bv(b, 'c').split('/').pop();
+            seen[key] = {
+              nameEn: name, nameNative: bv(b, 'ja') && bv(b, 'ja') !== name ? bv(b, 'ja') : '',
+              role: cast ? 'ตัวละคร' : 'ตัวละครในเรื่อง',
+              description: cs(bv(b, 'cDescription'), 300),
+              voiceActor: actor, castLabel: !!actor,
+              imageUrl: img, imageSource: img ? (isActorImg ? 'Wikimedia Commons (ภาพนักแสดง)' : 'Wikimedia Commons') : '',
+              imageSourceUrl: img ? safeUrl(bv(b, isActorImg ? 'aimg' : 'img').replace(/^http:/, 'https:')) : '',
+              tags: [cast ? 'นักแสดง' : 'ตัวละคร'],
+              sourceName: 'Wikidata', sourceUrl: /^Q\d+$/.test(cid) ? 'https://www.wikidata.org/wiki/' + cid : 'https://www.wikidata.org/wiki/' + qid,
+              external: true
+            };
+            out.push(seen[key]);
+          });
+          // A film that lists actors without character names: show the cast so the story is not empty.
+          if (!out.length) {
+            actorsOnly.slice(0, 40).forEach(function (a) {
+              var img = commonsThumb(a.aimg, 400);
+              out.push({
+                nameEn: a.actor, role: 'นักแสดง (ไม่ระบุชื่อตัวละคร)', voiceActor: a.actor, castLabel: true, description: '',
+                imageUrl: img, imageSource: img ? 'Wikimedia Commons (ภาพนักแสดง)' : '', imageSourceUrl: img ? safeUrl(a.aimg.replace(/^http:/, 'https:')) : '',
+                tags: ['นักแสดง'], sourceName: 'Wikidata', sourceUrl: 'https://www.wikidata.org/wiki/' + qid, external: true
+              });
+            });
+          }
+          return out.slice(0, 120);
+        });
+      }
+
+      function wzProgress(pct, msg) {
+        var bar = document.querySelector('.wz-progress .bar i');
+        if (bar) bar.style.width = Math.max(5, Math.min(100, pct)) + '%';
+        var m = document.getElementById('wz-progress-msg');
+        if (m) m.textContent = msg;
+      }
+
+      function wzPick(idx) {
+        if (!wz || !wz.results[idx]) return;
+        var r = wz.results[idx];
+        var ref = r.src + ':' + r.id;
+        if (!wz.targetTabId) {
+          var dup = userData.userTabs.filter(function (t) { return t.ref === ref; })[0];
+          if (dup) {
+            closePanel();
+            state.activeTabId = dup.id; state.searchQuery = ''; state.selectedTag = 'all';
+            render();
+            toast('มีเรื่อง "' + dup.title + '" อยู่แล้ว เปิดให้แล้ว');
+            return;
+          }
+        }
+        var seq = wz.seq = ++wzSeq;
+        document.getElementById('wz-steps').innerHTML = wzStepsHtml(3);
+        setPanelStatus('', false);
+        document.getElementById('wz-results').innerHTML =
+          '<div class="wz-progress" style="grid-column:1/-1;">' +
+            '<div class="wz-title" style="font-size:20px;">' + esc(r.title) + '</div>' +
+            '<div class="wz-sub" id="wz-progress-msg">กำลังดึงรายชื่อตัวละครจาก ' + esc(r.srcName) + ' ...</div>' +
+            '<div class="bar"><i></i></div>' +
+          '</div>';
+        wzProgress(10, 'กำลังดึงรายชื่อตัวละครจาก ' + r.srcName + ' ...');
+        var p = r.src === 'anilist'
+          ? fetchAniListChars(r.id, function (n) { wzProgress(15 + n * 0.8, 'ได้มาแล้ว ' + n + ' ตัว กำลังดึงต่อ ...'); })
+          : (r.src === 'tvmaze' ? fetchTvmazeChars(r.id) : fetchWikidataChars(r.id));
+        p.then(function (chars) {
+          if (!wz || seq !== wz.seq) return;
+          wzProgress(100, 'ได้ ' + chars.length + ' ตัว กำลังจัดลงสมุด ...');
+          if (!chars.length) {
+            wz.results.splice(idx, 1);
+            wzRenderResults();
+            setPanelStatus('"' + r.title + '" ยังไม่มีรายชื่อตัวละครใน ' + r.srcName + ' ลองเลือกผลอื่น หรือกด "สร้างเรื่องเปล่า"', true);
+            return;
+          }
+          var tabId = wz.targetTabId;
+          var title = r.title;
+          if (!tabId) {
+            if (hasThai(wz.query || '') && !hasThai(title)) title = wz.query;    // keep the name the user typed in Thai
+            var t = addUserTab(title);
+            var stored = userData.userTabs.filter(function (x) { return x.id === t.id; })[0];
+            stored.category = r.category || 'Custom';
+            stored.ref = ref;
+            stored.sources = [{ title: cs(r.srcName + ': ' + r.title, 80), url: r.url }].filter(function (s) { return s.url; });
+            tabId = t.id;
+            state.tabs = buildTabs();
+          } else {
+            var ut = userData.userTabs.filter(function (x) { return x.id === tabId; })[0];
+            if (ut) {
+              ut.ref = ut.ref || ref;
+              if (r.url && ut.sources.length < 6 && !ut.sources.some(function (s) { return s.url === r.url; })) ut.sources.push({ title: cs(r.srcName + ': ' + r.title, 80), url: r.url });
+            }
+          }
+          var n = addUserChars(tabId, chars);
+          var saved = storageOk;
+          closePanel();
+          state.activeTabId = tabId; state.searchQuery = ''; state.selectedTag = 'all';
+          var si = document.getElementById('search-input'); if (si) si.value = '';
+          render();
+          toast(saved
+            ? 'เพิ่ม "' + (findTab(tabId) || { title: title }).title + '" พร้อมตัวละคร ' + n + ' ตัวแล้ว · ข้อมูลจาก ' + r.srcName
+            : 'เพิ่มตัวละคร ' + n + ' ตัวแล้ว แต่บันทึกในเครื่องไม่ได้ (พื้นที่เต็ม) กด "ส่งออก JSON" เก็บไว้ หรือลบเรื่องที่ไม่ใช้');
+        }).catch(function (err) {
+          if (!wz || seq !== wz.seq) return;
+          document.getElementById('wz-steps').innerHTML = wzStepsHtml(2);
+          wzRenderResults();
+          setPanelStatus('ดึงตัวละครไม่สำเร็จ: ' + (err && err.message ? err.message : err) + ' · ลองกดเลือกอีกครั้ง', true);
+        });
       }
 
       function openSearchPanel(ctx) {
@@ -2234,6 +2909,7 @@
 
       // Event Listeners
       document.getElementById('tab-bar').addEventListener('click', function (e) {
+        if (e.target.closest('[data-act="add-tab"]')) { openAddTabPanel(); return; }
         var btn = e.target.closest('[data-tab-id]');
         if (!btn) return;
         state.activeTabId = btn.getAttribute('data-tab-id');
@@ -2276,6 +2952,14 @@
       });
 
       document.getElementById('roster-content').addEventListener('click', function (e) {
+        var emp = e.target.closest('[data-empty]');
+        if (emp) {
+          var et = getActiveTab();
+          if (!et) return;
+          if (emp.getAttribute('data-empty') === 'fill') openAddTabPanel({ query: et.title, targetTabId: et.id });
+          else openSearchPanel({ mode: 'add', tabId: et.id, query: '' });
+          return;
+        }
         var favBtn = e.target.closest('[data-fav-id]');
         if (favBtn) {
           e.stopPropagation();
@@ -2348,6 +3032,9 @@
         else if (act === 'search-go') doPanelSearch();
         else if (act === 'pick') pickResult(parseInt(b.getAttribute('data-idx'), 10));
         else if (act === 'create-tab') createTabFromPanel();
+        else if (act === 'wz-go') wzSearch();
+        else if (act === 'wz-type') wzSetType(b.getAttribute('data-type'));
+        else if (act === 'wz-pick') wzPick(parseInt(b.getAttribute('data-idx'), 10));
         else if (act === 'manual-add') {
           var q = (document.getElementById('sp-query').value || '').trim();
           if (!q) { setPanelStatus('พิมพ์ชื่อตัวละครก่อน', true); return; }
@@ -2358,7 +3045,7 @@
         }
       });
       function createTabFromPanel() {
-        var title = (document.getElementById('tab-title-input').value || '').trim();
+        var title = (document.getElementById('wz-q').value || '').trim();
         if (!title) { setPanelStatus('ใส่ชื่อเรื่องก่อน', true); return; }
         closePanel();
         addUserTab(title);
@@ -2372,7 +3059,7 @@
       document.getElementById('panel-backdrop').addEventListener('keydown', function (e) {
         if (e.key !== 'Enter') return;
         if (e.target.id === 'sp-query' || e.target.id === 'sp-wiki') { e.preventDefault(); doPanelSearch(); }
-        else if (e.target.id === 'tab-title-input') { e.preventDefault(); createTabFromPanel(); }
+        else if (e.target.id === 'wz-q') { e.preventDefault(); wzSearch(); }
       });
 
       document.addEventListener('keydown', function (e) {
