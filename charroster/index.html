@@ -1818,7 +1818,7 @@
                   '<div class="role-pill-wrap"><span class="role-pill">' + esc(c.role || '-') + '</span></div>' +
                 '</div>' +
                 srcCap +
-                '<div class="char-name-en" title="' + esc(c.nameEn) + '">' + esc(c.nameEn) + (c.userAdded ? '<span class="badge-user">เพิ่มเอง</span>' : '') + '</div>' +
+                '<div class="char-name-en" title="' + esc(c.nameEn) + '">' + esc(c.nameEn) + (c.userAdded && !c.external ? '<span class="badge-user">เพิ่มเอง</span>' : '') + '</div>' +
                 (c.nameNative ? '<div class="char-name-native">' + esc(c.nameNative) + '</div>' : '') +
                 '<div class="char-desc">' + esc(c.description || 'ไม่มีคำอธิบาย') + '</div>' +
                 extWarn +
@@ -2126,6 +2126,14 @@
         t = String(t || '')
           .replace(/~![\s\S]*?!~/g, '')                 // AniList spoiler blocks
           .replace(/<br\s*\/?>/gi, '\n');
+        // AniList puts profile facts first ("__Height:__ 180 cm"): keep the story text first, facts after it.
+        var facts = [], prose = [];
+        t.split('\n').forEach(function (line) {
+          var m = line.match(/^\s*__([^_]{1,30}?):?__:?\s*(.+)$/);
+          if (m) facts.push(m[1].replace(/:$/, '') + ': ' + m[2].trim());
+          else prose.push(line);
+        });
+        t = prose.join('\n').trim() + (facts.length ? '\n' + facts.join(' · ') : '');
         t = htmlToText(t)
           .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')       // markdown links
           .replace(/__([^_]+)__/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1')
