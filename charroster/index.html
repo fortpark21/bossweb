@@ -1314,6 +1314,7 @@
         };
         if (c.external) out.external = true;
         if (c.castLabel) out.castLabel = true;
+        if (c.bulk) out.bulk = true;
         if (c.imageSource) out.imageSource = cs(c.imageSource, 80);
         if (c.imageSourceUrl) out.imageSourceUrl = safeUrl(cs(c.imageSourceUrl, 2000));
         if (c.imageLicense) {
@@ -1709,7 +1710,8 @@
           return;
         }
         bar.style.display = 'flex';
-        bar.innerHTML = '<span>แหล่งข้อมูลอ้างอิง:</span>' + links;
+        bar.innerHTML = '<span>แหล่งข้อมูลอ้างอิง:</span>' + links +
+          (tab.characters.some(function (c) { return c.bulk; }) ? '<span style="color:#FCD34D;">⚠ ' + EXTERNAL_WARN + '</span>' : '');
       }
 
       function renderContent(tab, chars) {
@@ -1805,7 +1807,8 @@
 
           var hasImg = !!safeUrl(c.imageUrl);
           var srcCap = hasImg && c.imageSource ? imgCaptionHtml(c) : '';
-          var extWarn = (c.imageAdded && !c.external) ? '<div class="ext-warn">⚠ ' + EXTERNAL_WARN + '</div>' : '';
+          // Auto-filled rosters (bulk) carry the warning once in the sources bar instead of on every card.
+          var extWarn = ((c.external && !c.bulk) || c.imageAdded) ? '<div class="ext-warn">⚠ ' + EXTERNAL_WARN + '</div>' : '';
 
           return (
             '<div class="char-card' + (isFav ? ' is-fav' : '') + '" data-char-id="' + esc(c.id) + '">' +
@@ -1823,7 +1826,7 @@
                   '<div class="role-pill-wrap"><span class="role-pill">' + esc(c.role || '-') + '</span></div>' +
                 '</div>' +
                 srcCap +
-                '<div class="char-name-en" title="' + esc(c.nameEn) + '">' + esc(c.nameEn) + (c.userAdded && !c.external ? '<span class="badge-user">เพิ่มเอง</span>' : '') + '</div>' +
+                '<div class="char-name-en" title="' + esc(c.nameEn) + '">' + esc(c.nameEn) + (c.userAdded && !c.bulk ? '<span class="badge-user">เพิ่มเอง</span>' : '') + '</div>' +
                 (c.nameNative ? '<div class="char-name-native">' + esc(c.nameNative) + '</div>' : '') +
                 '<div class="char-desc">' + esc(c.description || 'ไม่มีคำอธิบาย') + '</div>' +
                 extWarn +
@@ -2024,7 +2027,7 @@
         var tab = findTab(tabId);
         if (!tab) return 0;
         if (!userData.userChars[tabId]) userData.userChars[tabId] = [];
-        var have = {};
+        var have = Object.create(null);
         tab.characters.forEach(function (c) { have[String(c.nameEn).toLowerCase()] = 1; });
         var base = 0;
         tab.characters.forEach(function (c) { if (typeof c.importance === 'number' && c.importance < 99 && c.importance > base) base = c.importance; });
@@ -2032,7 +2035,7 @@
         list.forEach(function (f) {
           var key = String(f.nameEn || '').toLowerCase();
           if (!key || have[key]) return;
-          var ch = sanitizeChar(Object.assign({ id: newId('u-char-'), role: '', description: '', tags: [], aliases: [] }, f, { importance: base + n + 1 }));
+          var ch = sanitizeChar(Object.assign({ id: newId('u-char-'), role: '', description: '', tags: [], aliases: [] }, f, { importance: base + n + 1, bulk: true }));
           if (!ch) return;
           have[key] = 1;
           userData.userChars[tabId].push(ch);
@@ -2062,6 +2065,7 @@
       }
       function closePanel() {
         panelCtx = null;
+        wz = null;
         lastResults = [];
         searchSeq++;
         document.getElementById('panel-backdrop').classList.remove('open');
@@ -2088,6 +2092,7 @@
       var WZ_ROLE_TH = { MAIN: 'ตัวหลัก', SUPPORTING: 'ตัวสมทบ', BACKGROUND: 'ตัวประกอบ' };
       var WZ_GENDER_TH = { Male: 'ชาย', Female: 'หญิง' };
       var wz = null;
+      var wzSeq = 0;      // never reset, so a late answer from a closed wizard can never match a new one
 
       function hasThai(t) { return /[฀-๿]/.test(t); }
 
@@ -2164,7 +2169,7 @@
       function openAddTabPanel(opts) {
         opts = opts || {};
         panelCtx = { mode: 'wizard' };
-        wz = { type: 'auto', results: [], seq: (wz ? wz.seq : 0) + 1, targetTabId: opts.targetTabId || null };
+        wz = { type: 'auto', results: [], seq: ++wzSeq, targetTabId: opts.targetTabId || null };
         var target = wz.targetTabId ? findTab(wz.targetTabId) : null;
         document.getElementById('panel-card').classList.add('wide');
         openPanel(
@@ -2241,7 +2246,8 @@
           }).filter(function (r) { return r.title && r.id; });
         });
       }
-      // Wikidata: search by label in Thai or English, then read cover, year and how many characters / cast it lists.
+      // Wikidata: search by label in Thai or English, read labels (cheap, always works), then cover, year and
+      // how many characters / cast it lists (SPARQL, best-effort: if it is slow the results still show).
       function searchWikidata(q) {
         var lang = hasThai(q) ? 'th' : 'en';
         var url = 'https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&type=item&limit=8' +
@@ -2249,33 +2255,39 @@
         return fetchJson(url).then(function (j) {
           var hits = ((j && j.search) || []).filter(function (h) { return /^Q\d+$/.test(h.id); });
           if (!hits.length) return [];
-          var ids = hits.map(function (h) { return 'wd:' + h.id; }).join(' ');
-          var qq = 'SELECT ?item (SAMPLE(?img) AS ?image) (SAMPLE(?en) AS ?enl) (SAMPLE(?th) AS ?thl) (SAMPLE(?ja) AS ?jal) (MIN(?y) AS ?year)' +
-            ' (COUNT(DISTINCT ?c) AS ?nc) (COUNT(DISTINCT ?a) AS ?na) WHERE { VALUES ?item { ' + ids + ' }' +
-            ' OPTIONAL { ?item wdt:P18 ?img } OPTIONAL { ?item wdt:P154 ?img }' +
-            ' OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = "en") }' +
-            ' OPTIONAL { ?item rdfs:label ?th FILTER(LANG(?th) = "th") }' +
-            ' OPTIONAL { ?item rdfs:label ?ja FILTER(LANG(?ja) = "ja") }' +
-            ' OPTIONAL { ?item wdt:P577 ?d BIND(YEAR(?d) AS ?y) }' +
-            ' OPTIONAL { ?item wdt:P674 ?c } OPTIONAL { ?item wdt:P161 ?a } } GROUP BY ?item';
-          return sparql(qq).then(function (rows) {
-            var byId = {};
-            rows.forEach(function (b) { byId[bv(b, 'item').split('/').pop()] = b; });
+          var idList = hits.map(function (h) { return h.id; });
+          var labelsP = fetchJson('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=labels&languages=en|th|ja&ids=' + idList.join('|'))
+            .then(function (x) { return (x && x.entities) || {}; }, function () { return {}; });
+          var ids = idList.map(function (id) { return 'wd:' + id; }).join(' ');
+          var qq = 'SELECT ?item (SAMPLE(?img) AS ?image) (MIN(?y) AS ?year) (SAMPLE(?nc0) AS ?nc) (SAMPLE(?na0) AS ?na) WHERE {' +
+            ' VALUES ?item { ' + ids + ' }' +
+            ' OPTIONAL { ?item wdt:P18 ?img } OPTIONAL { ?item wdt:P577 ?d BIND(YEAR(?d) AS ?y) }' +
+            ' OPTIONAL { SELECT ?item (COUNT(DISTINCT ?c) AS ?nc0) WHERE { VALUES ?item { ' + ids + ' } ?item wdt:P674 ?c } GROUP BY ?item }' +
+            ' OPTIONAL { SELECT ?item (COUNT(DISTINCT ?a) AS ?na0) WHERE { VALUES ?item { ' + ids + ' } ?item wdt:P161 ?a } GROUP BY ?item }' +
+            ' } GROUP BY ?item';
+          var metaP = sparql(qq).catch(function () { return null; });
+          return Promise.all([labelsP, metaP]).then(function (res) {
+            var ents = res[0], rows = res[1];
+            var byId = Object.create(null);
+            (rows || []).forEach(function (b) { byId[bv(b, 'item').split('/').pop()] = b; });
+            function lab(id, l) { var e = ents[id]; return e && e.labels && e.labels[l] ? cs(e.labels[l].value, 160) : ''; }
             return hits.map(function (h) {
               var b = byId[h.id] || {};
-              var nc = parseInt(bv(b, 'nc'), 10) || 0, na = parseInt(bv(b, 'na'), 10) || 0;
-              var en = bv(b, 'enl'), th = bv(b, 'thl');
+              // count -1 = unknown (SPARQL did not answer): keep the hit, it may still list characters.
+              var count = rows ? (parseInt(bv(b, 'nc'), 10) || 0) + (parseInt(bv(b, 'na'), 10) || 0) : -1;
+              var en = lab(h.id, 'en'), th = lab(h.id, 'th');
               var desc = cs(h.description || '', 80);
               var cat = /film|ภาพยนตร์|หนัง/i.test(desc) ? 'Movie' : (/game|เกม/i.test(desc) ? 'Game' : (/series|ซีรีส์|ละคร|television/i.test(desc) ? 'Series' : (/manga|มังงะ|novel|นิยาย|book|หนังสือ/i.test(desc) ? 'Manga' : 'Other')));
+              var isWork = cat !== 'Other' || /anime|อนิเมะ|การ์ตูน|comic/i.test(desc);
               return {
                 src: 'wikidata', srcName: 'Wikidata', id: h.id,
                 title: (lang === 'th' && th) ? th : (en || cs(h.label, 160)),
-                alt: lang === 'th' ? en : (th || bv(b, 'jal')),
-                enTitle: en,
+                alt: lang === 'th' ? en : (th || lab(h.id, 'ja')),
+                enTitle: en, isWork: isWork,
                 meta: [desc, bv(b, 'year')].filter(Boolean).join(' · '),
                 cover: commonsThumb(bv(b, 'image'), 300),
                 url: 'https://www.wikidata.org/wiki/' + h.id,
-                count: nc + na, category: cat
+                count: count, category: cat
               };
             });
           });
@@ -2286,7 +2298,7 @@
         if (!wz) return;
         var q = (document.getElementById('wz-q').value || '').trim();
         if (!q) { setPanelStatus('พิมพ์ชื่อเรื่องก่อน', true); return; }
-        var seq = ++wz.seq, type = wz.type;
+        var seq = wz.seq = ++wzSeq, type = wz.type;
         var box = document.getElementById('wz-results');
         box.innerHTML = new Array(6).join('<div class="skeleton"></div>');
         setPanelStatus('กำลังค้นหา "' + q + '" ...', false);
@@ -2301,14 +2313,18 @@
         // A Thai title is first looked up on Wikidata to get its English name for AniList / TVmaze.
         var wdP = useWd || hasThai(q) ? safe(searchWikidata(q)) : Promise.resolve([]);
         var enQ = hasThai(q)
-          ? wdP.then(function (wd) { var h = wd.filter(function (r) { return r.enTitle; })[0]; return h ? h.enTitle : ''; })
+          ? wdP.then(function (wd) {
+              var withEn = wd.filter(function (r) { return r.enTitle; });
+              var h = withEn.filter(function (r) { return r.count > 0; })[0] || withEn.filter(function (r) { return r.isWork; })[0] || withEn[0];
+              return h ? h.enTitle : '';
+            })
           : Promise.resolve(q);
         var aniP = enQ.then(function (eq) { return useAni && eq ? safe(searchAniList(eq, type)) : []; });
         var tvP = enQ.then(function (eq) { return useTv && eq ? safe(searchTvmaze(eq)) : []; });
 
         Promise.all([aniP, tvP, wdP]).then(function (all) {
           if (!wz || seq !== wz.seq) return;
-          var wd = all[2].filter(function (r) { return r.count > 0; });
+          var wd = all[2].filter(function (r) { return r.count !== 0; });
           if (type === 'movie') wd.sort(function (a, b) { return (b.category === 'Movie') - (a.category === 'Movie'); });
           var list = type === 'movie' || type === 'other' ? wd.concat(all[0], all[1]) : all[0].concat(all[1], wd);
           wz.results = list.slice(0, 18);
@@ -2340,7 +2356,7 @@
                 '<div class="wz-card-title">' + esc(r.title) + '</div>' +
                 (r.alt ? '<div class="wz-card-meta">' + esc(r.alt) + '</div>' : '') +
                 (r.meta ? '<div class="wz-card-meta">' + esc(r.meta) + '</div>' : '') +
-                (r.count ? '<div class="wz-card-meta">มีรายชื่อ ~' + r.count + ' คน</div>' : '') +
+                (r.count > 0 ? '<div class="wz-card-meta">มีรายชื่อ ~' + r.count + ' คน</div>' : '') +
                 '<div class="wz-card-pick">เลือกเรื่องนี้</div>' +
               '</div>' +
             '</button>';
@@ -2388,13 +2404,13 @@
           if (!more) return;
           return Promise.all([page(2), page(3)].map(function (pr) { return pr.catch(function () { return false; }); }));
         }).then(function () {
-          var seen = {};
+          var seen = Object.create(null);
           return [].concat.apply([], buckets.filter(Boolean)).filter(function (c) { var k = c.nameEn.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
         });
       }
       function fetchTvmazeChars(id) {
         return fetchJson('https://api.tvmaze.com/shows/' + encodeURIComponent(id) + '/cast').then(function (list) {
-          var seen = {};
+          var seen = Object.create(null);
           return (list || []).map(function (x) {
             var ch = x.character || {}, pe = x.person || {};
             if (!ch.name || seen[ch.name]) return null;
@@ -2402,10 +2418,10 @@
             var im = (ch.image && ch.image.medium) || (pe.image && pe.image.medium) || '';
             im = safeUrl(String(im).replace(/^http:/, 'https:'));
             return {
-              nameEn: ch.name, role: x.voice ? 'ตัวละคร (พากย์เสียง)' : 'ตัวละครหลัก', description: '',
+              nameEn: ch.name, role: x.voice ? 'ตัวละคร (พากย์เสียง)' : 'ตัวละคร', description: '',
               voiceActor: pe.name || '', castLabel: !x.voice,
               imageUrl: im, imageSource: im ? (ch.image ? 'TVmaze' : 'TVmaze (ภาพนักแสดง)') : '', imageSourceUrl: im ? safeUrl(ch.url || pe.url || '') : '',
-              tags: ['นักแสดงประจำ'],
+              tags: ['นักแสดงหลัก'],
               sourceName: 'TVmaze', sourceUrl: safeUrl(ch.url || ''), external: true
             };
           }).filter(Boolean);
@@ -2421,7 +2437,7 @@
           '   OPTIONAL { ?st pq:P453 ?c .' + charInfo + ' } OPTIONAL { ?st pq:P4633 ?cname } OPTIONAL { ?actor wdt:P18 ?aimg } }' +
           ' SERVICE wikibase:label { bd:serviceParam wikibase:language "en,th,ja". } } LIMIT 400';
         return sparql(q).then(function (rows) {
-          var out = [], seen = {}, actorsOnly = [];
+          var out = [], seen = Object.create(null), actorsOnly = [];
           rows.forEach(function (b) {
             var cast = bv(b, 'kind') === 'cast';
             var name = bv(b, 'cname') || (bv(b, 'c') ? bv(b, 'cLabel') : '');
@@ -2495,7 +2511,7 @@
             return;
           }
         }
-        var seq = ++wz.seq;
+        var seq = wz.seq = ++wzSeq;
         document.getElementById('wz-steps').innerHTML = wzStepsHtml(3);
         setPanelStatus('', false);
         document.getElementById('wz-results').innerHTML =
@@ -2525,22 +2541,25 @@
             var stored = userData.userTabs.filter(function (x) { return x.id === t.id; })[0];
             stored.category = r.category || 'Custom';
             stored.ref = ref;
-            stored.sources = [{ title: r.srcName + ': ' + r.title, url: r.url }].filter(function (s) { return s.url; });
+            stored.sources = [{ title: cs(r.srcName + ': ' + r.title, 80), url: r.url }].filter(function (s) { return s.url; });
             tabId = t.id;
             state.tabs = buildTabs();
           } else {
             var ut = userData.userTabs.filter(function (x) { return x.id === tabId; })[0];
             if (ut) {
               ut.ref = ut.ref || ref;
-              if (r.url && !ut.sources.some(function (s) { return s.url === r.url; })) ut.sources.push({ title: r.srcName + ': ' + r.title, url: r.url });
+              if (r.url && ut.sources.length < 6 && !ut.sources.some(function (s) { return s.url === r.url; })) ut.sources.push({ title: cs(r.srcName + ': ' + r.title, 80), url: r.url });
             }
           }
           var n = addUserChars(tabId, chars);
+          var saved = storageOk;
           closePanel();
           state.activeTabId = tabId; state.searchQuery = ''; state.selectedTag = 'all';
           var si = document.getElementById('search-input'); if (si) si.value = '';
           render();
-          toast('เพิ่ม "' + (findTab(tabId) || { title: title }).title + '" พร้อมตัวละคร ' + n + ' ตัวแล้ว · ข้อมูลจาก ' + r.srcName);
+          toast(saved
+            ? 'เพิ่ม "' + (findTab(tabId) || { title: title }).title + '" พร้อมตัวละคร ' + n + ' ตัวแล้ว · ข้อมูลจาก ' + r.srcName
+            : 'เพิ่มตัวละคร ' + n + ' ตัวแล้ว แต่บันทึกในเครื่องไม่ได้ (พื้นที่เต็ม) กด "ส่งออก JSON" เก็บไว้ หรือลบเรื่องที่ไม่ใช้');
         }).catch(function (err) {
           if (!wz || seq !== wz.seq) return;
           document.getElementById('wz-steps').innerHTML = wzStepsHtml(2);
