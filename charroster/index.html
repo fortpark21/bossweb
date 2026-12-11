@@ -1497,7 +1497,7 @@
               '<div class="avatar-name">' + esc(char.nameEn) + '</div>' +
               (char.nameNative && !compactMode ? '<div class="avatar-native">' + esc(char.nameNative) + '</div>' : '') +
             '</div>' +
-            '<div class="avatar-footer">' + (compactMode ? '' : 'Character Profile') + '</div>' +
+            '<div class="avatar-footer">' + (compactMode ? '' : 'ยังไม่มีรูป') + '</div>' +
           '</div>';
 
         if (!url) return fallbackHtml;
@@ -1512,7 +1512,7 @@
               '<div class="avatar-name">' + esc(char.nameEn) + '</div>' +
               (char.nameNative && !compactMode ? '<div class="avatar-native">' + esc(char.nameNative) + '</div>' : '') +
             '</div>' +
-            '<div class="avatar-footer">' + (compactMode ? '' : 'Character Profile') + '</div>' +
+            '<div class="avatar-footer">' + (compactMode ? '' : 'ยังไม่มีรูป') + '</div>' +
           '</div>'
         );
       }
@@ -2417,12 +2417,23 @@
             if (/^Q\d+$/.test(actor)) actor = '';
             if (!name) { if (actor && !seen['a:' + actor]) { seen['a:' + actor] = 1; actorsOnly.push({ actor: actor, aimg: bv(b, 'aimg') }); } return; }
             var key = name.toLowerCase();
-            if (seen[key]) return;
-            seen[key] = 1;
+            if (seen[key]) {
+              // Same character listed under "characters" and under "cast": add the actor to the first entry.
+              var prev = seen[key];
+              if (actor && !prev.voiceActor) {
+                prev.voiceActor = actor; prev.castLabel = true; prev.role = 'ตัวละคร'; prev.tags = ['นักแสดง'];
+                if (!prev.imageUrl && bv(b, 'aimg')) {
+                  prev.imageUrl = commonsThumb(bv(b, 'aimg'), 400);
+                  prev.imageSource = prev.imageUrl ? 'Wikimedia Commons (ภาพนักแสดง)' : '';
+                  prev.imageSourceUrl = prev.imageUrl ? safeUrl(bv(b, 'aimg').replace(/^http:/, 'https:')) : '';
+                }
+              }
+              return;
+            }
             var img = commonsThumb(bv(b, 'img'), 400), isActorImg = false;
             if (!img && bv(b, 'aimg')) { img = commonsThumb(bv(b, 'aimg'), 400); isActorImg = true; }
             var cid = bv(b, 'c').split('/').pop();
-            out.push({
+            seen[key] = {
               nameEn: name, nameNative: bv(b, 'ja') && bv(b, 'ja') !== name ? bv(b, 'ja') : '',
               role: cast ? 'ตัวละคร' : 'ตัวละครในเรื่อง',
               description: cs(bv(b, 'cDescription'), 300),
@@ -2432,7 +2443,8 @@
               tags: [cast ? 'นักแสดง' : 'ตัวละคร'],
               sourceName: 'Wikidata', sourceUrl: /^Q\d+$/.test(cid) ? 'https://www.wikidata.org/wiki/' + cid : 'https://www.wikidata.org/wiki/' + qid,
               external: true
-            });
+            };
+            out.push(seen[key]);
           });
           // A film that lists actors without character names: show the cast so the story is not empty.
           if (!out.length) {
