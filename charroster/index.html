@@ -2400,11 +2400,12 @@
       }
       function fetchWikidataChars(qid) {
         if (!/^Q\d+$/.test(qid)) return Promise.resolve([]);
+        // Every OPTIONAL that reads ?c sits inside the block that binds it: an unbound ?c would match all of Wikidata.
+        var charInfo = ' OPTIONAL { ?c wdt:P18 ?img } OPTIONAL { ?c rdfs:label ?ja FILTER(LANG(?ja) = "ja") }';
         var q = 'SELECT ?kind ?c ?cLabel ?cDescription ?cname ?ja ?img ?aimg ?actorLabel WHERE {' +
-          ' { wd:' + qid + ' wdt:P674 ?c . BIND("char" AS ?kind) OPTIONAL { ?c wdt:P18 ?img } }' +
+          ' { wd:' + qid + ' wdt:P674 ?c . BIND("char" AS ?kind)' + charInfo + ' }' +
           ' UNION { wd:' + qid + ' p:P161 ?st . ?st ps:P161 ?actor . BIND("cast" AS ?kind)' +
-          '   OPTIONAL { ?st pq:P453 ?c } OPTIONAL { ?st pq:P4633 ?cname } OPTIONAL { ?actor wdt:P18 ?aimg } OPTIONAL { ?c wdt:P18 ?img } }' +
-          ' OPTIONAL { ?c rdfs:label ?ja FILTER(LANG(?ja) = "ja") }' +
+          '   OPTIONAL { ?st pq:P453 ?c .' + charInfo + ' } OPTIONAL { ?st pq:P4633 ?cname } OPTIONAL { ?actor wdt:P18 ?aimg } }' +
           ' SERVICE wikibase:label { bd:serviceParam wikibase:language "en,th,ja". } } LIMIT 400';
         return sparql(q).then(function (rows) {
           var out = [], seen = {}, actorsOnly = [];
