@@ -2196,9 +2196,10 @@
       // ----- step 1 → 2: find candidate works -----
       function searchAniList(q, type) {
         var t = type === 'anime' ? 'ANIME' : (type === 'manga' ? 'MANGA' : null);
-        var query = 'query($s:String,$t:MediaType){Page(perPage:8){media(search:$s,type:$t,isAdult:false,sort:SEARCH_MATCH){' +
+        // AniList returns nothing when type is passed as null, so the argument is only added when a type is chosen.
+        var query = 'query($s:String' + (t ? ',$t:MediaType' : '') + '){Page(perPage:8){media(search:$s,' + (t ? 'type:$t,' : '') + 'isAdult:false,sort:SEARCH_MATCH){' +
           'id type format seasonYear startDate{year} title{romaji english native} coverImage{large} siteUrl}}}';
-        return anilist(query, { s: q, t: t }).then(function (d) {
+        return anilist(query, t ? { s: q, t: t } : { s: q }).then(function (d) {
           return ((d && d.Page && d.Page.media) || []).map(function (m) {
             var title = (m.title && (m.title.english || m.title.romaji)) || '';
             var year = m.seasonYear || (m.startDate && m.startDate.year) || '';
