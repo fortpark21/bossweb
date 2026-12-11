@@ -2347,8 +2347,9 @@
         var query = 'query($id:Int,$p:Int){Media(id:$id){characters(page:$p,perPage:25,sort:[ROLE,RELEVANCE,ID]){pageInfo{hasNextPage} edges{role ' +
           'jp:voiceActors(language:JAPANESE,sort:[RELEVANCE,ID]){name{full}} en:voiceActors(language:ENGLISH,sort:[RELEVANCE,ID]){name{full}} ' +
           'node{id siteUrl name{full native alternative} image{large} description gender}}}}}';
-        var out = [];
+        var buckets = [], got = 0;
         function page(p) {
+          var out = buckets[p] = [];
           return anilist(query, { id: id, p: p }).then(function (d) {
             var c = d && d.Media && d.Media.characters;
             var edges = (c && c.edges) || [];
@@ -2372,12 +2373,19 @@
                 sourceName: 'AniList', sourceUrl: safeUrl(n.siteUrl || ''), external: true
               });
             });
-            if (onPage) onPage(out.length);
-            if (c && c.pageInfo && c.pageInfo.hasNextPage && p < 4) return page(p + 1);
-            return out;
+            got += out.length;
+            if (onPage) onPage(got);
+            return !!(c && c.pageInfo && c.pageInfo.hasNextPage);
           });
         }
-        return page(1);
+        // Page 1 first (main cast); pages 2-3 together to keep the wait short. A later page that fails is skipped.
+        return page(1).then(function (more) {
+          if (!more) return;
+          return Promise.all([page(2), page(3)].map(function (pr) { return pr.catch(function () { return false; }); }));
+        }).then(function () {
+          var seen = {};
+          return [].concat.apply([], buckets.filter(Boolean)).filter(function (c) { var k = c.nameEn.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
+        });
       }
       function fetchTvmazeChars(id) {
         return fetchJson('https://api.tvmaze.com/shows/' + encodeURIComponent(id) + '/cast').then(function (list) {
