@@ -298,7 +298,7 @@ function views(){
  const sites=items.filter(p=>gcPaths(p).length);
  Promise.all(sites.map(p=>Promise.all(gcPaths(p).map(x=>gcGet(x))).then(a=>[p,a.reduce((s,x)=>s+x,0)],()=>[p,null]))).then(r=>{
   for(const [p,n] of r){const el=document.querySelector(`.views[data-id="${CSS.escape(p.id)}"]`); if(el&&n){el.innerHTML=`<strong>${fmt(n)}</strong> ครั้ง`; el.title='จำนวนครั้งที่เปิดดูทั้งหมด'}}
-  board(r.filter(x=>x[1]!==null).sort((a,b)=>b[1]-a[1]));
+  if(!board.done){board.done=1; board(r.filter(x=>x[1]!==null).sort((a,b)=>b[1]-a[1]))} // วาดครั้งเดียว ไม่ให้แถบกระตุกตอนพิมพ์ค้นหา
  });
 }
 // ป้ายคะแนนแบบตู้เกม: คนเข้าชมแยกตามเว็บ (เว็บที่เพิ่งใส่ตัวนับ = "เริ่มนับ")
