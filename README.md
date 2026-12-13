@@ -81,7 +81,7 @@
 2. หน้าแรกอ่านตัวเลขจาก `https://fortpark21.goatcounter.com/counter/<path>.json` (สาธารณะ ไม่ต้องใช้รหัส)
    - `TOTAL` = ยอดรวมทุกเว็บ, `TOTAL?start=week` = 7 วันล่าสุด
    - ยอดต่อการ์ด = `path` ของลิงก์ผลงาน เช่น `/menalars/` + `/menalars/index.html`
-     (นับได้เฉพาะเว็บบน `fortpark21.github.io` · หน้าที่ตั้งชื่อ path เอง ให้เพิ่มใน `GC_EXTRA` ใน `index.html`)
+     (หน้าที่ตั้งชื่อ path เอง และเว็บนอก `fortpark21.github.io` ให้เพิ่มใน `GC_EXTRA` ใน `index.html`)
 3. GoatCounter อัปเดตตัวเลขทุก ~4 ชั่วโมง ตัวเลขจึงไม่ขยับทันที
 
 ต้องเปิดตัวเลือก **Allow adding visitor counts on your website** ไว้ที่

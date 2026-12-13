@@ -278,7 +278,7 @@ render();
 
 // ---- ตัวเลขคนเข้าชมจาก GoatCounter (อ่านได้โดยไม่ต้องมีรหัส ต้องเปิด "Allow adding visitor counts" ในตั้งค่า GoatCounter) ----
 const GC='https://fortpark21.goatcounter.com/counter/';
-const GC_EXTRA={seed0:['petit-planet-kitchen-garden']}; // หน้าที่ตั้งชื่อ path เองใน data-goatcounter-settings
+const GC_EXTRA={seed0:['petit-planet-kitchen-garden'],seed4:['/mizengames/']}; // หน้าที่ตั้งชื่อ path เองใน data-goatcounter-settings
 const gcCache={};
 function gcGet(path,start){
  const k=path+'|'+(start||'');
@@ -290,7 +290,7 @@ function gcGet(path,start){
 function gcPaths(p){
  if(!p.live) return [];
  let u; try{u=new URL(p.live,'https://fortpark21.github.io/bossweb/')}catch{return []}
- if(u.hostname!=='fortpark21.github.io') return [];
+ if(u.hostname!=='fortpark21.github.io') return GC_EXTRA[p.id]||[]; // เว็บนอก github.io นับได้เฉพาะ path ที่ตั้งเอง
  const d=u.pathname.replace(/index\.html$/,'');
  return [d,d+'index.html',...(GC_EXTRA[p.id]||[])];
 }
