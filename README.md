@@ -15,11 +15,12 @@
 | `charroster/index.html` | **Character Codex** สมุดรวมตัวละคร (อีกหน้าหนึ่ง แยกจากหน้าแรก) | [/bossweb/charroster/](https://fortpark21.github.io/bossweb/charroster/) |
 | `README.md` | ไฟล์นี้ | |
 
-## การ์ดบนหน้าแรกตอนนี้ (7 ใบ)
+## การ์ดบนหน้าแรกตอนนี้ (8 ใบ)
 
 | การ์ด | ประเภท | ลิงก์ผลงาน | ลิงก์เบื้องหลัง |
 |---|---|---|---|
 | petit-planet | เกม | [petit-planet-farm-planner](https://fortpark21.github.io/petit-planet-farm-planner/) | [GitHub](https://github.com/fortpark21/petit-planet-farm-planner) |
+| ตัวช่วยจัดคลัง Petit Planet | เว็บแอป | [petit-planet-inventory](https://fortpark21.github.io/petit-planet-inventory/) | [GitHub](https://github.com/fortpark21/petit-planet-inventory) |
 | menalars | เกม | [menalars](https://fortpark21.github.io/menalars/) | [GitHub](https://github.com/fortpark21/menalars) |
 | AutoGenSubtitle | อื่น ๆ | – (โปรแกรมบนพีซี) | GitHub `ThaiSubMaker` (รีโปส่วนตัว) |
 | YouTube on CD | อื่น ๆ | [cd-player-web](https://fortpark21.github.io/cd-player-web/) | [GitHub](https://github.com/fortpark21/cd-player-web) |
@@ -27,7 +28,7 @@
 | fortpark21's Project on Web | อื่น ๆ | – | Supabase dashboard (เข้าได้เฉพาะบอส) |
 | CharRoster | เว็บแอป | [./charroster/](https://fortpark21.github.io/bossweb/charroster/) | GitHub `CharRoster` (รีโปส่วนตัว) |
 
-ตรวจแล้ว (12 ธ.ค. 2026) ลิงก์ผลงานทุกอันเปิดได้
+ตรวจแล้ว (14 ธ.ค. 2026) ลิงก์ผลงานทุกอันเปิดได้
 
 ## เปิดหน้าแรกได้ 3 แบบ
 
@@ -76,7 +77,7 @@
    ```html
    <script data-goatcounter="https://fortpark21.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
    ```
-   ตอนนี้ใส่แล้วใน: bossweb, bossweb/charroster, petit-planet (2 หน้า), menalars, cd-player-web
+   ตอนนี้ใส่แล้วใน: bossweb, bossweb/charroster, petit-planet (2 หน้า), petit-planet-inventory, menalars, cd-player-web
 2. หน้าแรกอ่านตัวเลขจาก `https://fortpark21.goatcounter.com/counter/<path>.json` (สาธารณะ ไม่ต้องใช้รหัส)
    - `TOTAL` = ยอดรวมทุกเว็บ, `TOTAL?start=week` = 7 วันล่าสุด
    - ยอดต่อการ์ด = `path` ของลิงก์ผลงาน เช่น `/menalars/` + `/menalars/index.html`
