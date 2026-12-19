@@ -12,7 +12,6 @@
 | ไฟล์ | คืออะไร | เปิดที่ |
 |---|---|---|
 | `index.html` | หน้ารวมโปรเจกต์ (ข้อมูลการ์ดฝังอยู่ในบรรทัด `const DATA = /*DATA*/…/*END*/`) | [/bossweb/](https://fortpark21.github.io/bossweb/) |
-| `charroster/index.html` | **Character Codex** สมุดรวมตัวละคร (อีกหน้าหนึ่ง แยกจากหน้าแรก) | [/bossweb/charroster/](https://fortpark21.github.io/bossweb/charroster/) |
 | `README.md` | ไฟล์นี้ | |
 
 ## การ์ดบนหน้าแรกตอนนี้ (7 ใบ)
@@ -25,7 +24,7 @@
 | AutoGenSubtitle | อื่น ๆ | – (โปรแกรมบนพีซี) | GitHub `ThaiSubMaker` (รีโปส่วนตัว) |
 | YouTube on CD | อื่น ๆ | [cd-player-web](https://fortpark21.github.io/cd-player-web/) | [GitHub](https://github.com/fortpark21/cd-player-web) |
 | ชั้นวางเกมของ Mizen | เกม | [mizengames.netlify.app](https://mizengames.netlify.app) | – |
-| CharRoster | เว็บแอป | [./charroster/](https://fortpark21.github.io/bossweb/charroster/) | GitHub `CharRoster` (รีโปส่วนตัว) |
+| CharRoster | เว็บแอป | [https://fortpark21.github.io/charroster-web/](https://fortpark21.github.io/charroster-web/) | GitHub `charroster-web` (แยกรีโป, ไม่อยู่ใต้ bossweb) |
 
 ตรวจแล้ว (14 ธ.ค. 2026) ลิงก์ผลงานทุกอันเปิดได้
 
@@ -89,7 +88,7 @@ https://fortpark21.goatcounter.com/settings/main (เปิดแล้ว ณ 1
 
 **เพิ่มตัวนับให้เว็บใหม่:** วางสคริปต์ข้อ 1 ไว้ก่อน `</body>` ของเว็บนั้น แล้วใส่ลิงก์ผลงานของการ์ดให้ตรงกับเว็บนั้น
 
-## Character Codex (`charroster/`)
+## Character Codex (ย้ายไปรีโป `charroster-web` แล้ว)
 
 สมุดรวมตัวละครจากเรื่องที่ชอบ เปิดครั้งแรกจะว่าง กด **＋ เพิ่มเรื่อง** แล้วทำตามวิซาร์ด 3 ขั้น:
 1. พิมพ์ชื่อเรื่อง (ไทยหรืออังกฤษ)
@@ -100,7 +99,7 @@ https://fortpark21.goatcounter.com/settings/main (เปิดแล้ว ณ 1
 
 - ข้อมูลที่เพิ่มเก็บในเบราว์เซอร์ (localStorage `charroster.userdata.v1`) ไม่มีเซิร์ฟเวอร์
 - ใช้ **⬇ ส่งออก JSON** เก็บสำรอง และ **⬆ นำเข้า JSON** เพื่อย้ายไปเครื่องอื่น
-- ไฟล์นี้แยกจากรีโป [CharRoster](https://github.com/fortpark21/CharRoster) (ตัวนั้นเป็นแอป React+Express ที่ต้องมีเซิร์ฟเวอร์)
+- หน้านี้ย้ายออกจาก bossweb ไปอยู่ [charroster-web](https://github.com/fortpark21/charroster-web) แก้ต่อที่นั่น (รีโป [CharRoster](https://github.com/fortpark21/CharRoster) เป็นแอป React+Express ที่ต้องมีเซิร์ฟเวอร์ และยังเป็นส่วนตัว)
   หน้านี้เป็นไฟล์ HTML เดี่ยวที่แก้ต่อเองในรีโปนี้
 
 ## Deploy (GitHub Pages)
