@@ -15,7 +15,7 @@
 | `charroster/index.html` | **Character Codex** สมุดรวมตัวละคร (อีกหน้าหนึ่ง แยกจากหน้าแรก) | [/bossweb/charroster/](https://fortpark21.github.io/bossweb/charroster/) |
 | `README.md` | ไฟล์นี้ | |
 
-## การ์ดบนหน้าแรกตอนนี้ (8 ใบ)
+## การ์ดบนหน้าแรกตอนนี้ (7 ใบ)
 
 | การ์ด | ประเภท | ลิงก์ผลงาน | ลิงก์เบื้องหลัง |
 |---|---|---|---|
@@ -25,7 +25,6 @@
 | AutoGenSubtitle | อื่น ๆ | – (โปรแกรมบนพีซี) | GitHub `ThaiSubMaker` (รีโปส่วนตัว) |
 | YouTube on CD | อื่น ๆ | [cd-player-web](https://fortpark21.github.io/cd-player-web/) | [GitHub](https://github.com/fortpark21/cd-player-web) |
 | ชั้นวางเกมของ Mizen | เกม | [mizengames.netlify.app](https://mizengames.netlify.app) | – |
-| fortpark21's Project on Web | อื่น ๆ | – | Supabase dashboard (เข้าได้เฉพาะบอส) |
 | CharRoster | เว็บแอป | [./charroster/](https://fortpark21.github.io/bossweb/charroster/) | GitHub `CharRoster` (รีโปส่วนตัว) |
 
 ตรวจแล้ว (14 ธ.ค. 2026) ลิงก์ผลงานทุกอันเปิดได้
