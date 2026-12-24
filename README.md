@@ -13,11 +13,13 @@
 |---|---|---|
 | `index.html` | หน้ารวมโปรเจกต์ (ข้อมูลการ์ดฝังอยู่ในบรรทัด `const DATA = /*DATA*/…/*END*/`) | [/bossweb/](https://fortpark21.github.io/bossweb/) |
 | `README.md` | ไฟล์นี้ | |
+| `thaikeyhelper/ThaiKeyHelper.exe` | ตัวโปรแกรม ThaiKeyHelper 1.0.0 ให้กดโหลด (การ์ดใช้ช่อง `dl`, `desc`, `note` เพิ่ม) | [ดาวน์โหลด](https://fortpark21.github.io/bossweb/thaikeyhelper/ThaiKeyHelper.exe) |
 
-## การ์ดบนหน้าแรกตอนนี้ (7 ใบ)
+## การ์ดบนหน้าแรกตอนนี้ (8 ใบ)
 
 | การ์ด | ประเภท | ลิงก์ผลงาน | ลิงก์เบื้องหลัง |
 |---|---|---|---|
+| ThaiKeyHelper | อื่น ๆ | ปุ่มดาวน์โหลด `thaikeyhelper/ThaiKeyHelper.exe` (โปรแกรม Windows) | GitHub `thai-key-helper` (รีโปส่วนตัว) |
 | petit-planet | เกม | [petit-planet-farm-planner](https://fortpark21.github.io/petit-planet-farm-planner/) | [GitHub](https://github.com/fortpark21/petit-planet-farm-planner) |
 | ตัวช่วยจัดคลัง Petit Planet | เว็บแอป | [petit-planet-inventory](https://fortpark21.github.io/petit-planet-inventory/) | [GitHub](https://github.com/fortpark21/petit-planet-inventory) |
 | menalars | เกม | [menalars](https://fortpark21.github.io/menalars/) | [GitHub](https://github.com/fortpark21/menalars) |
