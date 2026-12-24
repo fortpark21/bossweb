@@ -34,9 +34,9 @@
 
 | ลิงก์ | ใครใช้ | ทำอะไรได้ |
 |---|---|---|
-| [`/bossweb/`](https://fortpark21.github.io/bossweb/) | คนทั่วไป | ดูอย่างเดียว เห็นข้อมูลที่ฝังในไฟล์ |
+| [`/bossweb/`](https://fortpark21.github.io/bossweb/) | คนทั่วไป | ดูอย่างเดียว ไม่เห็นปุ่มแก้ไข ป้ายโหมด และปุ่ม/ป้าย "เบื้องหลัง" (GitHub ฯลฯ) |
 | [`/bossweb/#view`](https://fortpark21.github.io/bossweb/#view) | ทุกคน | บังคับโหมดดูอย่างเดียว |
-| [`/bossweb/#admin`](https://fortpark21.github.io/bossweb/#admin) | บอส | เพิ่ม / แก้ / ลบการ์ดได้ (ไม่มีรหัสผ่าน) |
+| [`/bossweb/#admin`](https://fortpark21.github.io/bossweb/#admin) | บอส | เพิ่ม / แก้ / ลบการ์ดได้ และเห็นปุ่ม "เบื้องหลัง" (ไม่มีรหัสผ่าน) |
 
 > โหมด `#admin` แก้ได้แค่ **ในเบราว์เซอร์เครื่องที่เปิดอยู่เท่านั้น** (เก็บใน localStorage ชื่อ `bossweb.v1`)
 > คนอื่นจะยังไม่เห็นอะไรเปลี่ยน จนกว่าจะ "ส่งออก แล้วอัปขึ้น GitHub" ตามขั้นตอนข้างล่าง

@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>โปรเจกต์ของบอส</title>
+<meta name="description" content="รวมเว็บ เกม และโปรแกรมที่บอสทำเอง กดการ์ดเพื่อเปิดดูและลองใช้ได้ฟรี">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://fortpark21.github.io/bossweb/">
+<meta property="og:title" content="โปรเจกต์ของบอส">
+<meta property="og:description" content="รวมเว็บ เกม และโปรแกรมที่บอสทำเอง กดการ์ดเพื่อเปิดดูและลองใช้ได้ฟรี">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,6 +33,7 @@ input,select{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radiu
 /* ---- หัวเว็บ: ชื่อ + ตัวนับคนเข้า ---- */
 .top{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin-bottom:34px}
 h1{font:600 clamp(38px,7vw,76px)/1.02 var(--disp);margin:0;letter-spacing:-.01em;text-shadow:0 3px 0 #4a3f6e,0 6px 0 #150f24}
+.lead{margin:14px 0 0;max-width:34em;font-size:16.5px;line-height:1.6;color:var(--tx)}
 .sub{color:var(--mu);font-size:14px;margin-top:10px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 .meter{width:min(340px,100%);background:#140f22;border:2px solid var(--shell2);border-radius:14px;padding:14px 16px 12px;box-shadow:inset 0 2px 0 #0006,0 6px 0 #150f24}
@@ -111,6 +118,7 @@ label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
   <header class="top">
     <div>
       <h1>โปรเจกต์ของบอส</h1>
+      <p class="lead">รวมเว็บ เกม และโปรแกรมที่บอสทำเอง กดการ์ดเพื่อเปิดดูและลองใช้ได้ฟรี</p>
       <div class="sub" id="count"></div>
       <div class="tools">
         <button class="pri edit" id="add">+ เพิ่มโปรเจกต์</button>
@@ -160,6 +168,7 @@ const DATA = /*DATA*/[{"id":"seed9","name":"ThaiKeyHelper","type":"อื่น 
 const KEY='bossweb.v1', TYPES=['เว็บแอป','เกม','อื่น ๆ'], STAT=['กำลังทำ','เสร็จแล้ว','พักไว้'];
 const ADMIN = location.hash==='#admin'; // ไม่มีรหัสผ่าน: แก้ได้เฉพาะในเบราว์เซอร์ของคนที่เปิด #admin ไม่กระทบคนอื่น
 const RO = !ADMIN && (DATA!==null || location.hash==='#view');
+const BK=p=>ADMIN?p.url:''; // ลิงก์เบื้องหลัง (GitHub ฯลฯ) โชว์เฉพาะโหมดแอดมิน คนทั่วไปไม่เห็น
 const isNl=u=>/^https:\/\/[^\/]+\.netlify\.app\/?$/.test(u);
 
 const $=s=>document.querySelector(s);
@@ -200,20 +209,20 @@ function chips(el,label,opts,get,set){
 }
 
 function render(){
- $('#warn').hidden=RO||storageOk; document.body.classList.toggle('ro',RO); $('#mode').hidden=!RO&&!ADMIN; $('#mode').textContent=ADMIN?'โหมดแอดมิน':'โหมดอ่านอย่างเดียว';
+ $('#warn').hidden=RO||storageOk; document.body.classList.toggle('ro',RO); $('#mode').hidden=!ADMIN; $('#mode').textContent=ADMIN?'โหมดแอดมิน':'โหมดอ่านอย่างเดียว';
  chips($('#ft'),'ประเภท',TYPES,()=>ft,v=>ft=v);
  chips($('#fs'),'สถานะ',STAT,()=>fs,v=>fs=v);
  const q=fq.trim().toLowerCase();
  const v=items.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!ft||p.type===ft)&&(!fs||p.status===fs));
  $('#count').textContent=`แสดง ${v.length} จาก ${items.length} โปรเจกต์`;
  $('#list').innerHTML=v.length?v.map(p=>`<div class="card" data-id="${esc(p.id)}" data-t="${esc(p.type)}">
-  <a class="thumb" style="background:hsl(${hue(p.name)} 55% 42%)" href="${esc(safe(p.live||p.dl||p.url))}"${!p.live&&p.dl?' download':' target="_blank" rel="noopener noreferrer"'} tabindex="-1" aria-hidden="true">${esc(p.dl&&!p.live?'โปรแกรม Windows':kind(p.live||p.url))}${/^(https?:\/\/|data:image\/)/i.test(p.image||'')?`<img src="${esc(p.image)}" alt="" loading="lazy">`:''}</a>
+  <${p.live||p.dl||BK(p)?'a':'span'} class="thumb" style="background:hsl(${hue(p.name)} 55% 42%)"${p.live||p.dl||BK(p)?` href="${esc(safe(p.live||p.dl||BK(p)))}"${!p.live&&p.dl?' download':' target="_blank" rel="noopener noreferrer"'}`:''} tabindex="-1" aria-hidden="true">${esc(p.dl&&!p.live?'โปรแกรม Windows':kind(p.live||BK(p)))}${/^(https?:\/\/|data:image\/)/i.test(p.image||'')?`<img src="${esc(p.image)}" alt="" loading="lazy">`:''}</${p.live||p.dl||BK(p)?'a':'span'}>
   <h2>${esc(p.name)}</h2>
-  <div class="meta"><span class="tag">${esc(p.type)}</span><span class="st st${STAT.indexOf(p.status)}">● ${esc(p.status)}</span>${p.url?`<span class="tag">${esc(kind(p.url))}</span>`:''}</div>
+  <div class="meta"><span class="tag">${esc(p.type)}</span><span class="st st${STAT.indexOf(p.status)}">● ${esc(p.status)}</span>${BK(p)?`<span class="tag">${esc(kind(BK(p)))}</span>`:''}</div>
   ${p.desc?`<p class="desc">${esc(p.desc)}</p>`:''}
-  <div class="host"><span>${esc(host(p.live||p.url))}</span><span class="views" data-id="${esc(p.id)}"></span></div>
+  <div class="host"><span>${esc(p.live?host(p.live):p.dl?'โปรแกรม Windows':host(BK(p)))}</span><span class="views" data-id="${esc(p.id)}"></span></div>
   ${p.note?`<p class="note">${esc(p.note)}</p>`:''}
-  <div class="act">${p.dl?`<a class="open" href="${esc(safe(p.dl))}" download>ดาวน์โหลดโปรแกรม ⬇</a>`:''}${p.live?`<a class="open" href="${esc(safe(p.live))}" target="_blank" rel="noopener noreferrer">ดูผลงาน ↗</a>`:''}${!p.live&&!p.url&&!p.dl?`<span class="host">ยังไม่มีหน้าผลงานออนไลน์</span>`:""}${p.url?`<a class="open bg" href="${esc(safe(p.url))}" target="_blank" rel="noopener noreferrer">เบื้องหลัง ↗</a>`:''}</div>
+  <div class="act">${p.dl?`<a class="open" href="${esc(safe(p.dl))}" download>ดาวน์โหลดโปรแกรม ⬇</a>`:''}${p.live?`<a class="open" href="${esc(safe(p.live))}" target="_blank" rel="noopener noreferrer">ดูผลงาน ↗</a>`:''}${!p.live&&!BK(p)&&!p.dl?`<span class="host">ยังไม่มีหน้าผลงานออนไลน์</span>`:""}${BK(p)?`<a class="open bg" href="${esc(safe(BK(p)))}" target="_blank" rel="noopener noreferrer">เบื้องหลัง ↗</a>`:''}</div>
   <div class="act edit"><button data-a="e">แก้ไข</button><button class="dn" data-a="d">ลบ</button></div>
  </div>`).join(''):'<div class="empty" style="grid-column:1/-1">ไม่พบโปรเจกต์ที่ตรงกับเงื่อนไข</div>';
  if(gcOn) views();
